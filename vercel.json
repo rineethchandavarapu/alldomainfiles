@@ -1,0 +1,15 @@
+{
+  "routes": [
+    { "src": "/careers/?(.*)", "dest": "/careers/$1" },
+    { "src": "/internships/?(.*)", "dest": "/internships/$1" },
+    { "src": "/blog/?(.*)", "dest": "/blog/$1" },
+    { "src": "/favicon.ico", "dest": "/OurFirstCode_main files/favicon.ico" },
+    { "src": "/favicon_white-removebg-preview.png", "dest": "/OurFirstCode_main files/favicon_white-removebg-preview.png" },
+    { "src": "/logo-1200x630.png", "dest": "/OurFirstCode_main files/logo-1200x630.png" },
+    { "src": "/robots.txt", "dest": "/OurFirstCode_main files/robots.txt" },
+    { "src": "/sitemap.xml", "dest": "/OurFirstCode_main files/sitemap.xml" },
+    { "src": "/site.webmanifest", "dest": "/OurFirstCode_main files/site.webmanifest" },
+    { "src": "/browserconfig.xml", "dest": "/OurFirstCode_main files/browserconfig.xml" },
+    { "src": "/(.*)", "dest": "/OurFirstCode_main files/$1" }
+  ]
+}

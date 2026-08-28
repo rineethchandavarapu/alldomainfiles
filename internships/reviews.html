@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Reviews | OurFirstCode</title>
+    <link rel="icon" href="favicon_white-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=20260122">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');
+    </script>
+    <style>
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        .review-text {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .student-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .student-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            object-fit: cover;
+        }
+
+        .student-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .student-info span {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="https://ourfirstcode.com/" class="logo">
+                <img src="favicon_white-removebg-preview.png" alt="Logo" class="logo-img">
+                <div class="logo-text-container">
+                    <span class="logo-title">OurFirstCode</span>
+                    <span class="logo-subtitle">Innovate. Achieve.</span>
+                </div>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="internship.html">Internships</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="signin.html">Sign in</a>
+                <a href="signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title-section" style="padding: 60px 0 20px; text-align: center; background: #fff;">
+        <div class="container">
+            <span style="color: #2563eb; font-weight: 600; letter-spacing: 1px;">TESTIMONIALS</span>
+            <h1 style="font-size: 3rem; margin: 16px 0 16px;">What Our Students Say</h1>
+            <p style="color: #6b7280; max-width: 600px; margin: 0 auto;">Don't just take our word for it. Hear from the
+                hundreds of students who have transformed their careers with us.</p>
+        </div>
+    </section>
+
+    <!-- Reviews Grid -->
+    <section style="padding: 60px 0 80px; background: #fafafa;">
+        <div class="container">
+            <div class="reviews-grid">
+
+                <!-- Review 1 -->
+                <div class="review-card">
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                </div>
+
+                <!-- Review 4 -->
+                <div class="review-card">
+                </div>
+
+                <!-- Review 5 -->
+                <div class="review-card">
+                </div>
+
+                <!-- Review 6 -->
+                <div class="review-card">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About OurFirstCode Technologies</h4>
+                <p>Empowering students worldwide with professional internship programs and comprehensive skill
+                    development courses.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">All Courses</a></li>
+                    <li><a href="internship.html">Internships</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Student Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="https://ourfirstcode.com/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© Copyright OurFirstCode Technologies 2025-2026. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
+
+

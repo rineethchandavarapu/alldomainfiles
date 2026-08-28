@@ -1,0 +1,1150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Internships | OurFirstCode</title>
+    <link rel="icon" href="favicon_white-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=20260122">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Cache busting for CSS
+        document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="https://ourfirstcode.com/" class="logo">
+                <img src="favicon_white-removebg-preview.png" alt="Logo" class="logo-img">
+                <div class="logo-text-container">
+                    <span class="logo-title">OurFirstCode</span>
+                    <span class="logo-subtitle">Innovate. Achieve.</span>
+                </div>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="internship.html">Internships</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="signin.html">Sign in</a>
+                <a href="signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Internships Page -->
+    <section class="internships-page">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Professional Internships</h1>
+                <p>Discover trending internship programs designed to kickstart your career in technology</p>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="internships-filters">
+                <button class="mobile-filter-trigger mobile-only" onclick="toggleMobileFilters()">
+                    <i class="ri-filter-3-line"></i> Filters
+                </button>
+                <div class="search-section">
+                    <input type="text" placeholder="Search internships..." class="search-input"
+                        oninput="filterInternships(this.value)">
+                    <span id="results-count-text"
+                        style="font-size: 0.85rem; color: #64748b; margin-left: 10px; font-weight: 500;"></span>
+                </div>
+                <div class="filter-section">
+                    <select class="filter-select" onchange="handleInternshipSort(this.value)">
+                        <option value="">Release Date (newest first)</option>
+                        <option value="oldest">Release Date (oldest first)</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-overlay" id="filter-overlay" onclick="toggleMobileFilters()"></div>
+
+            <!-- Sidebar and Content -->
+            <div class="internships-layout">
+                <!-- Sidebar Filters -->
+                <div class="sidebar-filters" id="sidebar-filters">
+                    <div class="filter-group">
+                        <h3>Category</h3>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="1-month" onchange="handleSidebarFilter()"> 1-Month Internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="2-month" onchange="handleSidebarFilter()"> 2-Month Internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="3-month" onchange="handleSidebarFilter()"> 3-Month Internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="6-month" onchange="handleSidebarFilter()"> 6-Month Internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="course" onchange="handleSidebarFilter()"> Course
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Tag</h3>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" onchange="handleSidebarFilter()"> 1-month-internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" onchange="handleSidebarFilter()"> 2-months-internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" onchange="handleSidebarFilter()"> 3-months-internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" onchange="handleSidebarFilter()"> 6-months-internship
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" onchange="handleSidebarFilter()"> course
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" onchange="handleSidebarFilter()"> Internship
+                        </label>
+                    </div>
+
+                    <button class="clear-filters" onclick="clearAllFilters()">✕ Clear All Filters</button>
+                </div>
+
+                <!-- Internships Grid -->
+                <div class="internships-content">
+                    <div class="internships-grid-page">
+
+                        <!-- Internship Card 1 -->
+                        <div class="internship-card" data-id="course-digital" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="vlsi_internship_1775742866044.png" alt="Digital Electronics">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.76 (398)</span>
+                                </div>
+                                <h3>1-Month Digital Electronics & VLSI Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 3692</span>
+                                    <span>⏱️ 32h 58m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,999.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Digital Electronics & VLSI', 'course-digital')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 2 -->
+                        <div class="internship-card" data-id="course-mern" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80"
+                                    alt="MERN Stack">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.66 (278)</span>
+                                </div>
+                                <h3>1-Month MERN Stack Developer Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 3069</span>
+                                    <span>⏱️ 32h 12m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,499.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('MERN Stack Developer', 'course-mern')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 3 -->
+                        <div class="internship-card" data-id="course-ai" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80"
+                                    alt="AI">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.68 (557)</span>
+                                </div>
+                                <h3>1-Month Artificial Intelligence Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 5063</span>
+                                    <span>⏱️ 26h 40m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,999.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Artificial Intelligence', 'course-ai')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 4 -->
+                        <div class="internship-card" data-id="course-cyber" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80"
+                                    alt="Cyber Security">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.68 (208)</span>
+                                </div>
+                                <h3>1-Month Cyber Security Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 2072</span>
+                                    <span>⏱️ 39h 10m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,499.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Cyber Security', 'course-cyber')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 5 -->
+                        <div class="internship-card" data-id="course-appdev" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80"
+                                    alt="App Development">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.63 (52)</span>
+                                </div>
+                                <h3>1-Month Application Development Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 461</span>
+                                    <span>⏱️ 32h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,199.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Application Development', 'course-appdev')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 6 -->
+                        <div class="internship-card" data-id="course-python" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=400&q=80"
+                                    alt="Python">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.71 (436)</span>
+                                </div>
+                                <h3>1-Month Python Developer Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 3688</span>
+                                    <span>⏱️ 32h 20m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,999.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Python Developer', 'course-python')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 7: Data Analyst -->
+                        <div class="internship-card" data-id="course-data" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80"
+                                    alt="Data Analyst">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.82 (156)</span>
+                                </div>
+                                <h3>1-Month Data Analyst Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 1245</span>
+                                    <span>⏱️ 28h 45m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,299.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Data Analyst', 'course-data')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 8: English Related -->
+                        <div class="internship-card" data-id="course-english" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80"
+                                    alt="English Communication">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.91 (89)</span>
+                                </div>
+                                <h3>1-Month English Communication & Soft Skills</h3>
+                                <div class="card-meta">
+                                    <span>👥 862</span>
+                                    <span>⏱️ 15h 20m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,299.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('English Communication', 'course-english')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 9: C Lang -->
+                        <div class="internship-card" data-id="course-c" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80"
+                                    alt="C Programming">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.65 (312)</span>
+                                </div>
+                                <h3>1-Month C Programming Fundamentals</h3>
+                                <div class="card-meta">
+                                    <span>👥 2150</span>
+                                    <span>⏱️ 22h 10m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,199.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('C Programming', 'course-c')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 10: Java -->
+                        <div class="internship-card" data-id="course-java" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80"
+                                    alt="Java Developer">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.74 (521)</span>
+                                </div>
+                                <h3>1-Month Java Developer Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 4180</span>
+                                    <span>⏱️ 35h 45m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,199.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Java Developer', 'course-java')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 11: Low Code HTML -->
+                        <div class="internship-card" data-id="course-lowcodehtml" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=400&q=80"
+                                    alt="Low Code Web">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.68 (124)</span>
+                                </div>
+                                <h3>1-Month Low Code & HTML/CSS Designer</h3>
+                                <div class="card-meta">
+                                    <span>👥 1560</span>
+                                    <span>⏱️ 18h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,499.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Low Code Web Designer', 'course-lowcodehtml')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 12: Business Analyst -->
+                        <div class="internship-card" data-id="course-businessanalyst" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80"
+                                    alt="Business Analyst">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.88 (215)</span>
+                                </div>
+                                <h3>1-Month Business Analyst Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 1840</span>
+                                    <span>⏱️ 28h 15m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,499.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Business Analyst Internship', 'course-businessanalyst')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 13: UI/UX Design -->
+                        <div class="internship-card" data-id="course-uiux" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1576153192621-7a3be10b356e?auto=format&fit=crop&w=400&q=80"
+                                    alt="UI/UX Design">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.92 (342)</span>
+                                </div>
+                                <h3>1-Month UI/UX Design</h3>
+                                <div class="card-meta">
+                                    <span>👥 2560</span>
+                                    <span>⏱️ 24h 50m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹2,299.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('UI/UX Design Internship', 'course-uiux')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 17: Prompt Engineering -->
+                        <div class="internship-card" data-id="course-promptengineering" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="prompt_engineering.png" alt="Prompt Engineering">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.98 (412)</span>
+                                </div>
+                                <h3>1-Month Prompt Engineering & Generative AI</h3>
+                                <div class="card-meta">
+                                    <span>👥 5240</span>
+                                    <span>⏱️ 15h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,999.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Prompt Engineering & Generative AI', 'course-promptengineering')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 14: Digital Marketing -->
+                        <div class="internship-card" data-id="course-digitalmarketing" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80"
+                                    alt="Digital Marketing">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.75 (512)</span>
+                                </div>
+                                <h3>1-Month Digital Marketing & SEO Strategy</h3>
+                                <div class="card-meta">
+                                    <span>👥 4820</span>
+                                    <span>⏱️ 20h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,799.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Digital Marketing Internship', 'course-digitalmarketing')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 15: HR & Talent -->
+                        <div class="internship-card" data-id="course-hr" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=400&q=80"
+                                    alt="HR & Talent">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.85 (128)</span>
+                                </div>
+                                <h3>1-Month Human Resources & Talent Management</h3>
+                                <div class="card-meta">
+                                    <span>👥 950</span>
+                                    <span>⏱️ 18h 45m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,699.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('HR Internship', 'course-hr')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 16: Graphic Design -->
+                        <div class="internship-card" data-id="course-graphic" data-duration="1-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=400&q=80"
+                                    alt="Graphic Design">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.94 (267)</span>
+                                </div>
+                                <h3>1-Month Graphic Design & Visual Communication</h3>
+                                <div class="card-meta">
+                                    <span>👥 2100</span>
+                                    <span>⏱️ 22h 15m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 1-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price">
+                                        <span class="current-price">₹1,799.00</span>
+                                    </div>
+                                    <a href="javascript:void(0)"
+                                        onclick="handleInternshipAction('Graphic Design Internship', 'course-graphic')"
+                                        class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2-Month Cards -->
+
+                        <!-- 2-Month Card 1: VLSI -->
+                        <div class="internship-card" data-id="course-digital-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="vlsi_internship_1775742866044.png" alt="Digital Electronics">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.76 (398)</span>
+                                </div>
+                                <h3>2-Month Digital Electronics & VLSI Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 3692</span>
+                                    <span>⏱️ 65h 58m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,799.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Digital Electronics & VLSI 2-Month', 'course-digital-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 2: MERN -->
+                        <div class="internship-card" data-id="course-mern-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80" alt="MERN Stack">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.66 (278)</span>
+                                </div>
+                                <h3>2-Month MERN Stack Developer Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 3069</span>
+                                    <span>⏱️ 64h 12m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,999.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('MERN Stack Developer 2-Month', 'course-mern-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 3: AI -->
+                        <div class="internship-card" data-id="course-ai-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" alt="AI">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.68 (557)</span>
+                                </div>
+                                <h3>2-Month Artificial Intelligence Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 5063</span>
+                                    <span>⏱️ 53h 40m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,999.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Artificial Intelligence 2-Month', 'course-ai-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 4: Cyber Security -->
+                        <div class="internship-card" data-id="course-cyber-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80" alt="Cyber Security">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.68 (208)</span>
+                                </div>
+                                <h3>2-Month Cyber Security Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 2072</span>
+                                    <span>⏱️ 78h 10m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,899.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Cyber Security 2-Month', 'course-cyber-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 5: App Dev -->
+                        <div class="internship-card" data-id="course-appdev-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80" alt="App Development">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.63 (52)</span>
+                                </div>
+                                <h3>2-Month Application Development Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 461</span>
+                                    <span>⏱️ 65h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,799.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Application Development 2-Month', 'course-appdev-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 6: Python -->
+                        <div class="internship-card" data-id="course-python-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=400&q=80" alt="Python">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.71 (436)</span>
+                                </div>
+                                <h3>2-Month Python Developer Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 3688</span>
+                                    <span>⏱️ 64h 20m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,699.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Python Developer 2-Month', 'course-python-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 7: Data Analyst -->
+                        <div class="internship-card" data-id="course-data-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80" alt="Data Analyst">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.82 (156)</span>
+                                </div>
+                                <h3>2-Month Data Analyst Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 1245</span>
+                                    <span>⏱️ 57h 45m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,899.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Data Analyst 2-Month', 'course-data-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 8: English -->
+                        <div class="internship-card" data-id="course-english-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80" alt="English Communication">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.91 (89)</span>
+                                </div>
+                                <h3>2-Month English Communication & Soft Skills</h3>
+                                <div class="card-meta">
+                                    <span>👥 862</span>
+                                    <span>⏱️ 30h 20m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,499.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('English Communication 2-Month', 'course-english-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 9: C Programming -->
+                        <div class="internship-card" data-id="course-c-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=80" alt="C Programming">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.65 (312)</span>
+                                </div>
+                                <h3>2-Month C Programming Fundamentals</h3>
+                                <div class="card-meta">
+                                    <span>👥 2150</span>
+                                    <span>⏱️ 44h 10m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,499.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('C Programming 2-Month', 'course-c-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 10: Java -->
+                        <div class="internship-card" data-id="course-java-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Java Developer">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.74 (521)</span>
+                                </div>
+                                <h3>2-Month Java Developer Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 4180</span>
+                                    <span>⏱️ 71h 45m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,799.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Java Developer 2-Month', 'course-java-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 11: Low Code HTML -->
+                        <div class="internship-card" data-id="course-lowcodehtml-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=400&q=80" alt="Low Code Web">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.68 (124)</span>
+                                </div>
+                                <h3>2-Month Low Code & HTML/CSS Designer</h3>
+                                <div class="card-meta">
+                                    <span>👥 1560</span>
+                                    <span>⏱️ 37h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,599.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Low Code Web Designer 2-Month', 'course-lowcodehtml-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 12: Business Analyst -->
+                        <div class="internship-card" data-id="course-businessanalyst-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80" alt="Business Analyst">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.88 (215)</span>
+                                </div>
+                                <h3>2-Month Business Analyst Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 1840</span>
+                                    <span>⏱️ 57h 15m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,999.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Business Analyst 2-Month', 'course-businessanalyst-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 13: UI/UX -->
+                        <div class="internship-card" data-id="course-uiux-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1576153192621-7a3be10b356e?auto=format&fit=crop&w=400&q=80" alt="UI/UX Design">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.92 (342)</span>
+                                </div>
+                                <h3>2-Month UI/UX Design Internship</h3>
+                                <div class="card-meta">
+                                    <span>👥 2560</span>
+                                    <span>⏱️ 49h 50m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,899.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('UI/UX Design 2-Month', 'course-uiux-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 14: Prompt Engineering -->
+                        <div class="internship-card" data-id="course-promptengineering-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="prompt_engineering.png" alt="Prompt Engineering">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.98 (412)</span>
+                                </div>
+                                <h3>2-Month Prompt Engineering & Generative AI</h3>
+                                <div class="card-meta">
+                                    <span>👥 5240</span>
+                                    <span>⏱️ 31h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,699.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Prompt Engineering 2-Month', 'course-promptengineering-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 15: Digital Marketing -->
+                        <div class="internship-card" data-id="course-digitalmarketing-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80" alt="Digital Marketing">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.75 (512)</span>
+                                </div>
+                                <h3>2-Month Digital Marketing & SEO Strategy</h3>
+                                <div class="card-meta">
+                                    <span>👥 4820</span>
+                                    <span>⏱️ 41h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,699.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Digital Marketing 2-Month', 'course-digitalmarketing-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 16: HR -->
+                        <div class="internship-card" data-id="course-hr-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=400&q=80" alt="HR">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.85 (128)</span>
+                                </div>
+                                <h3>2-Month Human Resources & Talent Management</h3>
+                                <div class="card-meta">
+                                    <span>👥 950</span>
+                                    <span>⏱️ 48h 30m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹1,599.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('HR 2-Month', 'course-hr-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Month Card 17: Graphic Design -->
+                        <div class="internship-card" data-id="course-graphic-2m" data-duration="2-month" data-category="internship">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=400&q=80" alt="Graphic Design">
+                            </div>
+                            <div class="card-content">
+                                <div class="rating">
+                                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-text">4.94 (267)</span>
+                                </div>
+                                <h3>2-Month Graphic Design & Visual Communication</h3>
+                                <div class="card-meta">
+                                    <span>👥 2100</span>
+                                    <span>⏱️ 44h 15m</span>
+                                </div>
+                                <div class="instructor">
+                                    <span class="instructor-avatar">C</span>
+                                    <span>By OurFirstCode Technologies in 2-month Internship</span>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="price"><span class="current-price">₹3,299.00</span></div>
+                                    <a href="javascript:void(0)" onclick="handleInternshipAction('Graphic Design 2-Month', 'course-graphic-2m')" class="btn btn-outline btn-sm action-btn">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination Container -->
+                    <div id="internship-pagination" class="pagination-container">
+                        <!-- JS will inject pagination buttons here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About OurFirstCode Technologies</h4>
+                <p>Empowering students worldwide with professional internship programs and comprehensive skill
+                    development courses.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">All Courses</a></li>
+                    <li><a href="internship.html">Internships</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Student Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="https://ourfirstcode.com/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© Copyright OurFirstCode Technologies 2025-2026. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=2.2"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
+

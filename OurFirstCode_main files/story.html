@@ -1,0 +1,1467 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Our Story | OurFirstCode</title>
+    <meta name="description" content="Explore the journey of OurFirstCode from the initial research phase to becoming a recognized MSME software company in Bangalore.">
+    <link href="bootstrap.min.css?v=20260309" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20260309">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon_white-removebg-preview.png?v=20260309">
+    <link rel="apple-touch-icon" href="favicon_white-removebg-preview.png?v=20260309">
+    <link rel="shortcut icon" type="image/png" href="favicon_white-removebg-preview.png?v=20260309">
+    <link rel="canonical" href="https://ourfirstcode.com/story.html">
+
+    
+    
+    
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --accent-color: #000000;
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-color) !important;
+            color: var(--text-color);
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            top: 0 !important;
+            background: #000000 !important;
+            border-bottom: none;
+        }
+        
+        .navbar-brand, .nav-link, .nav-link-main {
+            color: #ffffff !important;
+        }
+        
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .story-page-content {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+        }
+
+        /* --- Hero Section --- */
+        .editorial-hero {
+            position: relative;
+            background-color: #ffffff;
+            margin-top: 70px; /* offset for fixed navbar */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-carousel {
+            height: 70vh;
+            min-height: 500px;
+            width: 100%;
+        }
+
+        .hero-carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-text-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            background: #ffffff;
+            padding: 50px 80px;
+            border: 4px solid #000000;
+        }
+
+        /* Prevent the general .reveal from breaking the absolute horizontal centering */
+        .hero-text-overlay.reveal {
+            opacity: 0;
+            transform: translate(-50%, -40%);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero-text-overlay.reveal.active {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 6vw, 70px);
+            font-weight: 800;
+            color: #000000;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: 400;
+            color: #333333;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* --- Minimalist Phases --- */
+        .phase-section {
+            padding: 120px 0;
+            position: relative;
+            background: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .phase-grid.reverse {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .phase-text {
+            padding-right: 40px;
+        }
+
+        .phase-grid.reverse .phase-text {
+            padding-right: 0;
+            padding-left: 40px;
+            order: 2;
+        }
+
+        .phase-grid.reverse .phase-image {
+            order: 1;
+        }
+
+        .phase-year {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #000000;
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 5px;
+        }
+
+        .phase-title {
+            font-size: clamp(36px, 4vw, 50px);
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .phase-desc {
+            font-size: 18px;
+            color: #444444;
+            line-height: 1.8;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .phase-image {
+            position: relative;
+            overflow: hidden;
+            height: 600px;
+        }
+
+        .phase-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .phase-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* --- Clean Timeline --- */
+        .clean-timeline {
+            padding: 120px 0;
+            background: #fafafa;
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding-top: 60px;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 2px;
+            height: 100%;
+            background: #000000;
+        }
+
+        .clean-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .step-marker {
+            width: 16px;
+            height: 16px;
+            background: #000000;
+            border-radius: 50%;
+            margin-top: 30px;
+            margin-left: 13px;
+            margin-right: 40px;
+            flex-shrink: 0;
+            border: 3px solid #fafafa;
+            box-shadow: 0 0 0 2px #000000;
+        }
+
+        .clean-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 40px;
+            flex: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .clean-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            border-color: #000000;
+        }
+        
+        .clean-card strong {
+            color: #000000;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .clean-card h4 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #000000;
+            margin: 15px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .clean-card p {
+            color: #555555;
+            margin: 0;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 991px) {
+            .editorial-hero {
+                margin-top: 60px; /* Offset for collapsed mobile navbar */
+            }
+            .phase-grid, .phase-grid.reverse {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .phase-grid.reverse .phase-text, .phase-text {
+                padding: 0 20px;
+            }
+            .phase-image {
+                height: 400px;
+            }
+            .hero-text-overlay {
+                padding: 30px 40px;
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .phase-section {
+                padding: 60px 0;
+            }
+            .clean-timeline {
+                padding: 60px 0;
+            }
+            .clean-card {
+                padding: 25px 20px;
+            }
+            .clean-card h4 {
+                font-size: 22px;
+                margin: 10px 0;
+            }
+            .clean-step {
+                margin-bottom: 50px;
+            }
+            .step-marker {
+                margin-right: 25px;
+            }
+            .hero-carousel {
+                height: 55vh;
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text-overlay {
+                padding: 24px 16px;
+                border-width: 2px;
+            }
+            .phase-image {
+                height: 280px;
+            }
+            .timeline-container::before {
+                left: 10px;
+            }
+            .step-marker {
+                margin-left: 3px;
+                margin-right: 15px;
+            }
+            .clean-card {
+                padding: 20px 15px;
+            }
+            .clean-card p {
+                font-size: 15px;
+            }
+        }
+
+        /* ===== MOBILE NAV PANEL ===== */
+        #mobile-nav-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #mobile-nav-backdrop.mnp-open {
+            display: block;
+            opacity: 1;
+        }
+
+        #mobile-nav-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000000;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 85px 24px 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #mobile-nav-panel.mnp-open {
+            transform: translateY(0);
+        }
+
+        .mnp-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mnp-link {
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: color 0.3s ease;
+        }
+
+        .mnp-link:hover,
+        .mnp-link.active {
+            color: #4a90e2;
+        }
+
+        .mnp-sec-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888888;
+            margin-top: 25px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        @media (min-width: 992px) {
+            #mobile-nav-panel,
+            #mobile-nav-backdrop {
+                display: none !important;
+            }
+        }
+    </style>
+
+
+
+
+    
+</head>
+
+<body>
+    <!-- OFC Preloader -->
+    <div id="ofc-preloader" class="ofc-preloader">
+        <div class="ofc-loader-logo">
+            <img src="favicon_white-removebg-preview.png?v=20260309" alt="OFC" class="ofc-loader-img">
+        </div>
+    </div>
+
+    <!-- Navigation Bar (EXACT SYNC WITH MAIN PAGE) -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-pure-black fixed-top">
+        <div class="container">
+            <!-- Logo on the left -->
+            <a class="navbar-brand" href="index.html#home">
+                <div class="brand-container">
+                    <img src="favicon_white-removebg-preview.png?v=20260309" alt="OFC" class="navbar-main-logo"
+                        style="width: 50px !important; height: auto !important; margin-right: 15px; display: block !important;">
+                    <div class="brand-text-container">
+                        <div class="brand-name">OurFirstCode</div>
+                        <div class="brand-subtitle">Innovate. Achieve.</div>
+                    </div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" id="mobileNavToggler" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item split-dropdown">
+                        <div class="split-link-group">
+                            <a class="nav-link-main" href="index.html#services">Services</a>
+                            <button class="arrow-toggle" onclick="toggleSplitDropdown(this)">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="custom-dropdown-popover">
+                            <div class="mobile-back-btn" onclick="closeAllDropdowns()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </div>
+                            <div class="popover-grid" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                                <!-- Column 1: Services We Offer -->
+                                <div class="megamenu-column">
+                                    <h3 class="megamenu-heading">OUR OFFERS</h3>
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-laptop-code"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>1. Software, Web &amp; App</h4>
+                                            <p><strong>Custom Solutions:</strong> Tailored web and mobile apps for your business.<br>
+                                                <strong>Product Development:</strong> End-to-end scalable software services.
+                                            </p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-graduation-cap"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>2. Internship &amp; Training</h4>
+                                            <p><strong>Hands-on Internships:</strong> Learn real-world project skills.<br>
+                                                <strong>Technical Training:</strong> Build modern applications from scratch.
+                                            </p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-tools"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>3. Service &amp; Maintenance</h4>
+                                            <p><strong>Ongoing Support:</strong> Reliable maintenance to keep systems running.<br>
+                                                <strong>System Upgrades:</strong> Regular updates for optimal performance.
+                                            </p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-robot"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>4. AI &amp; Automation</h4>
+                                            <p><strong>Smart Workflows:</strong> Streamline operations with automation.<br>
+                                                <strong>AI Integration:</strong> Enhance products with cutting-edge AI.
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <!-- Column 2: Plans -->
+                                <div class="megamenu-column">
+                                    <h3 class="megamenu-heading">PLANS</h3>
+
+                                    <a href="index.html#pricing" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-server"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Primary</h4>
+                                            <p>Perfect for small portfolios and informational websites. Shared Hosting,
+                                                Standard Domain, up to 2 pages.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="index.html#pricing" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-globe"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Pro</h4>
+                                            <p>Complete setup for growing startups and personal brands. Dedicated
+                                                Hosting, Premium Domain, up to 5 pages.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="index.html#pricing" class="megamenu-item active-item">
+                                        <div class="megamenu-icon"
+                                            style="background:rgba(74, 144, 226, 0.2); color:#4a90e2;"><i
+                                                class="fas fa-briefcase"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Professional <span class="badge"
+                                                    style="background: rgba(107, 55, 252, 0.2); color: #b7a9ff; font-size: 10px; padding: 3px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">MOST
+                                                    POPULAR</span></h4>
+                                            <p>Everything required for a professional launch. Dedicated Server, Premium
+                                                Domain, up to 10 pages, 24/7 Support.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="index.html#pricing" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-crown"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Premium <span class="badge"
+                                                    style="background: rgba(16, 131, 85, 0.2); color: #4ade9f; font-size: 10px; padding: 3px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">ELITE</span>
+                                            </h4>
+                                            <p>Enterprise solutions with advanced AI and custom-built infrastructure.
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#portfolio">Our Works</a>
+                    </li>
+                    <li class="nav-item split-dropdown">
+                        <div class="split-link-group">
+                            <a class="nav-link-main" href="javascript:void(0)">Explore</a>
+                            <button class="arrow-toggle" onclick="toggleSplitDropdown(this)">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="custom-dropdown-popover">
+                            <div class="mobile-back-btn" onclick="closeAllDropdowns()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </div>
+                            <div style="display: flex; gap: 40px; width: 100%;">
+                                <!-- Left: Nav items -->
+                                <div style="display: flex; flex-direction: column; flex: 1; min-width: 260px;">
+
+                                    <a href="blog/index.html" class="megamenu-item"
+                                        onclick="closeAllDropdowns(); window.location.href='blog/index.html'; return false;"
+                                        style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-pencil-alt"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Blog</h4>
+                                            <p>Our latest news and updates</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="story.html" class="megamenu-item"
+                                        onclick="closeAllDropdowns(); window.location.href='story.html'; return false;"
+                                        style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-heart"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Our Story</h4>
+                                            <p>How we got here and where we're going</p>
+                                        </div>
+                                    </a>
+
+                                </div>
+
+                                <!-- Right: Featured card -->
+                                <div
+                                    style="width: 300px; flex-shrink: 0; background: #111111; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; padding: 20px;">
+                                    <div
+                                        style="border-radius: 12px; overflow: hidden; margin-bottom: 16px; height: 160px;">
+                                        <img src="client-stories-thumb.png" alt="Client Success Stories"
+                                            style="width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                    <a href="about.html" style="text-decoration: none;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                            <strong style="font-size: 15px; color: #ffffff; font-weight: 700;">Client
+                                                Stories</strong>
+                                            <i class="fas fa-arrow-up-right-from-square"
+                                                style="font-size: 12px; color: #ffffff; margin-top: 3px;"></i>
+                                        </div>
+                                        <p style="font-size: 13px; color: #b0b0b0; margin: 6px 0 0; line-height: 1.4;">
+                                            Our clients' successes are our favorite stories</p>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://careers.ourfirstcode.com/">Careers</a>
+                    </li>
+                    <li class="nav-item split-dropdown">
+                        <div class="split-link-group">
+                            <a class="nav-link-main" href="support.html">Support</a>
+                            <button class="arrow-toggle" onclick="toggleSplitDropdown(this)">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="custom-dropdown-popover">
+                            <div class="mobile-back-btn" onclick="closeAllDropdowns()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </div>
+                            <div style="display: flex; gap: 40px; width: 100%;">
+                                <!-- Left: Support Items -->
+                                <div style="display: flex; flex-direction: column; flex: 1; min-width: 260px;">
+
+                                    <a href="index.html#faq" class="megamenu-item" style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-book-open"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Knowledge Base</h4>
+                                            <p>Browse our FAQ for quick answers</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="index.html#contact" class="megamenu-item" style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-envelope"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Contact</h4>
+                                            <p>Get in touch with our team</p>
+                                        </div>
+                                    </a>
+
+                                </div>
+
+                                <!-- Right: Featured card -->
+                                <div
+                                    style="width: 300px; flex-shrink: 0; background: #111111; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; padding: 20px;">
+                                    <div
+                                        style="border-radius: 12px; overflow: hidden; margin-bottom: 16px; height: 160px;">
+                                        <img src="new-support-thumb.png" alt="Expert Support"
+                                            style="width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                    <a href="support.html" style="text-decoration: none;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                            <strong style="font-size: 15px; color: #ffffff; font-weight: 700;">Expert Help Center</strong>
+                                            <i class="fas fa-arrow-up-right-from-square"
+                                                style="font-size: 12px; color: #ffffff; margin-top: 3px;"></i>
+                                        </div>
+                                        <p style="font-size: 13px; color: #b0b0b0; margin: 6px 0 0; line-height: 1.4;">
+                                            Get 24/7 dedicated assistance for all your technical needs</p>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    
+    
+    <div class="story-page-content">
+        <!-- Hero Section -->
+        <header class="editorial-hero">
+            <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+                <div class="carousel-inner" style="height: 100%;">
+                    <div class="carousel-item active" style="height: 100%;">
+                        <img src="story_herov2_hologram_vision_png_1772859910653.png?v=20260309" class="d-block w-100" alt="Visionary Roadmap">
+                    </div>
+                    <div class="carousel-item" style="height: 100%;">
+                        <img src="story_herov2_global_connect_png_1772859928907.png?v=20260309" class="d-block w-100" alt="Global Connectivity">
+                    </div>
+                    <div class="carousel-item" style="height: 100%;">
+                        <img src="story_hero_journey_path_add_1772856899510.png?v=20260309" class="d-block w-100" alt="Scaling Excellence">
+                    </div>
+                </div>
+            </div>
+            <div class="hero-text-overlay reveal active">
+                <h1 class="hero-title">Our Story</h1>
+                <p class="hero-subtitle">The journey of building a launchpad for innovation, from a single line of code to a global mission.</p>
+            </div>
+        </header>
+
+        <!-- Phase 1: Research -->
+        <section class="phase-section">
+            <div class="container">
+                <div class="phase-grid">
+                    <div class="phase-text reveal">
+                        <span class="phase-year">2022 - 2024</span>
+                        <h2 class="phase-title">The Observation Phase</h2>
+                        <p class="phase-desc">Before the first line of official code was written, we spent over three years checking everything. We analyzed industry trends, mastered technical stacks, and studied the struggles of small businesses and students.</p>
+                        <p class="phase-desc">This deep research was the foundation of OurFirstCode. We didn't want to just be another agency; we wanted to build something that truly solved problems.</p>
+                    </div>
+                    <div class="phase-image reveal">
+                        <img src="observation_phase_market_charts_png_1772859783401.png?v=20260309" alt="Observation Phase">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2: Struggle -->
+        <section class="phase-section">
+            <div class="container">
+                <div class="phase-grid reverse">
+                    <div class="phase-text reveal">
+                        <span class="phase-year">EARLY 2025</span>
+                        <h2 class="phase-title">The Struggle Era</h2>
+                        <p class="phase-desc">Starting in Dec 2025 was just the beginning. The real work began long before, with countless late-night coding sessions and hurdles. We hardcoded every infrastructure piece, overcoming bugs and technical limitations with pure persistence.</p>
+                        <p class="phase-desc">Many struggles were met with innovation. We learned that every error was a lesson, and every failure was a stepping stone toward the scalable solutions we provide today.</p>
+                    </div>
+                    <div class="phase-image reveal">
+                        <img src="struggle_coding_story_1772854743008.png?v=20260309" alt="Struggle Era">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3: Launch -->
+        <section class="phase-section" style="border-bottom: none;">
+            <div class="container">
+                <div class="phase-grid">
+                    <div class="phase-text reveal">
+                        <span class="phase-year">DEC 2025</span>
+                        <h2 class="phase-title">Mission Launch</h2>
+                        <p class="phase-desc">Official registration marked the birth of OurFirstCode as an MSME recognized entity. We scaled our operations, launched our first wave of digital products, and opened our doors to the next generation of innovators.</p>
+                        <p class="phase-desc">Today, we continue to grow, helping businesses navigate the digital world and providing students with the real-world skills they need to succeed.</p>
+                    </div>
+                    <div class="phase-image reveal">
+                        <img src="launch_success_story_1772854762024.png?v=20260309" alt="Mission Launch">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Timeline -->
+        <section class="clean-timeline">
+            <div class="container">
+                <div class="text-center mb-5 reveal">
+                    <h2 style="font-size: clamp(30px, 4vw, 45px); font-weight: 700; color: #000000; letter-spacing: -1px;">The Roadmap to Tomorrow</h2>
+                </div>
+                <div class="timeline-container">
+                    
+                    <div class="clean-step reveal">
+                        <div class="step-marker"></div>
+                        <div class="clean-card">
+                            <strong>2022 - 2024</strong>
+                            <h4>Observation Phase</h4>
+                            <p>Checking every detail of the technical world for 3+ years before starting to ensure our foundation was unbreakable.</p>
+                        </div>
+                    </div>
+
+                    <div class="clean-step reveal">
+                        <div class="step-marker"></div>
+                        <div class="clean-card">
+                            <strong>EARLY 2025</strong>
+                            <h4>The Struggle Era</h4>
+                            <p>Hardcoding the core infrastructure and overcoming the initial hurdles through thousands of hours of iteration.</p>
+                        </div>
+                    </div>
+
+                    <div class="clean-step reveal">
+                        <div class="step-marker"></div>
+                        <div class="clean-card">
+                            <strong>DEC 2025</strong>
+                            <h4>Mission Launch</h4>
+                            <p>Official registration and first wave of project deployments, bringing our vision to the real world.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    <!-- Footer Section -->
+    <footer class="outer-web-footer">
+        <!-- Footer Top -->
+        <div class="footer-top-bar">
+            <div class="container">
+                <div class="footer-top-links">
+                    <a href="https://ourfirstcode.com/terms.html" class="footer-top-link">Terms of Service</a>
+                    <a href="https://ourfirstcode.com/privacy.html" class="footer-top-link">Privacy Policy</a>
+                    <a href="#" class="footer-top-link">Support</a>
+                </div>
+                <div class="footer-social-section">
+                    <span class="follow-label">Follow us :</span>
+                    <div class="footer-social-icons">
+                        <a href="https://www.linkedin.com/company/ourfirstcode/" class="footer-social-icon linkedin"><i
+                                class="fab fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/ourfirstcode/" class="footer-social-icon instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@ourfirstcode" class="footer-social-icon youtube"><i
+                                class="fab fa-youtube"></i></a>
+                        <a href="https://www.twitter.com/ourfirstcode/" class="footer-social-icon x-twitter"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.threads.net/@ourfirstcode" class="footer-social-icon threads"><i
+                                class="fab fa-threads"></i></a>
+                        <a href="https://www.facebook.com/ourfirstcode/" class="footer-social-icon facebook"><i
+                                class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Main -->
+        <div class="footer-main-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <!-- Company Info -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-company-section">
+                            <div class="brand-container">
+                                <img src="favicon_white-removebg-preview.png" alt="OurFirstCode Logo"
+                                    class="navbar-main-logo" loading="eager">
+                                <div class="brand-text-container">
+                                    <div class="brand-name">OurFirstCode</div>
+                                    <div class="brand-subtitle">Innovate. Achieve.</div>
+                                </div>
+                            </div>
+                            <p class="footer-company-description">
+                                OurFirstCode is Building Scalable Digital Products specializing in custom software, AI automation, service maintenance, and providing comprehensive internship training programs. We help businesses innovate and achieve their digital goals.
+                            </p>
+                            <div class="footer-contact-info">
+                                <div class="footer-contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 9177898222</span>
+                                </div>
+                                <div class="footer-contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>ourfirstcode@gmail.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <div class="footer-nav-section">
+                            <h4 class="footer-section-title">Navigation</h4>
+                            <ul class="footer-nav-list">
+                                <li><a href="index.html#home">Home</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="story.html">Our Story</a></li>
+                                <li><a href="index.html#services">Our Services</a></li>
+                                <li><a href="index.html#portfolio">Our Works</a></li>
+                                <li><a href="blog/index.html">Blog</a></li>
+                                <li><a href="https://careers.ourfirstcode.com/">Careers</a></li>
+                                <li><a href="https://internships.ourfirstcode.com/">Internships</a></li>
+                                <li><a href="index.html#contact">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Information -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <div class="footer-info-section">
+                            <h4 class="footer-section-title">Information</h4>
+                            <ul class="footer-info-list">
+                                <li><a href="index.html#services">Our Services</a></li>
+                                <li><a href="https://careers.ourfirstcode.com">Career Opportunities</a></li>
+                                <li><a href="index.html#portfolio">Our Works</a></li>
+                                <li><a href="about.html#team-spotlight">Our Team</a></li>
+                                <li><a href="support.html">Get Support</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Subscribe -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-subscribe-section">
+                            <h4 class="footer-section-title">Stay Connected</h4>
+                            <p class="subscribe-description">Subscribe to get updates about new openings and company
+                                news!</p>
+                            <form class="footer-subscribe-form">
+                                <div class="subscribe-input-container">
+                                    <input type="email" class="footer-email-input" placeholder="Email" required>
+                                    <button type="submit" class="footer-subscribe-btn">Subscribe</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="footer-bottom" style="border-top: 1px solid rgba(0,0,0,0.08); padding: 25px 0; margin-top: 50px;">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        <p class="copyright-text" style="color: rgba(0,0,0,0.6); margin-bottom: 0;">© Copyright
+                            <strong>OurFirstCode</strong> 2025-2026. All Rights Reserved
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p style="color: rgba(0,0,0,0.4); margin-bottom: 0; font-size: 13px;">Designed by: <span
+                                style="color: #4a90e2;">OurFirstCode</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- Mobile Nav Panel (EXACT SYNC) -->
+    <div id="mobile-nav-backdrop"></div>
+    <div id="mobile-nav-panel">
+        <nav class="mnp-buttons">
+            <a href="index.html#about" class="mnp-link">About</a>
+
+            <div class="mnp-sec-label">Services</div>
+            <a href="index.html#services" class="mnp-link">Our Offers</a>
+            <a href="index.html#pricing" class="mnp-link">Plans</a>
+
+            <a href="index.html#portfolio" class="mnp-link">Our Works</a>
+
+            <div class="mnp-sec-label">Explore</div>
+            <a href="blog/index.html" class="mnp-link">Blog</a>
+            <a href="story.html" class="mnp-link active">Our Story</a>
+
+            <a href="https://careers.ourfirstcode.com/" class="mnp-link">Careers</a>
+
+            <div class="mnp-sec-label">Support</div>
+            <a href="index.html#faq" class="mnp-link">Knowledge Base</a>
+            <a href="index.html#contact" class="mnp-link">Contact</a>
+        </nav>
+    </div>
+
+    <script src="bootstrap.bundle.min.js?v=20260309"></script>
+    <script src="script.js?v=20260309"></script>
+    <script>
+        // Trigger reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Sync Megamenu/Dropdown Toggle Script from Main Page (if not in script.js)
+        window.toggleSplitDropdown = function (btn) {
+            const dropdown = btn.closest('.split-dropdown').querySelector('.custom-dropdown-popover');
+            const isOpen = dropdown.classList.contains('show');
+
+            // Close all others
+            document.querySelectorAll('.custom-dropdown-popover').forEach(d => d.classList.remove('show'));
+
+            if (!isOpen) {
+                dropdown.classList.add('show');
+            }
+        };
+
+        // Close dropdowns on outside click
+        window.addEventListener('click', function (e) {
+            if (!e.target.closest('.split-dropdown')) {
+                document.querySelectorAll('.custom-dropdown-popover').forEach(d => d.classList.remove('show'));
+            }
+        });
+
+        // Mobile Nav Panel Toggle (EXACT SYNC)
+        (function () {
+            var toggler = document.getElementById('mobileNavToggler');
+            var panel = document.getElementById('mobile-nav-panel');
+            var backdrop = document.getElementById('mobile-nav-backdrop');
+            var isOpen = false;
+            function openMnp() {
+                isOpen = true; panel.classList.add('mnp-open'); backdrop.style.display = 'block';
+                if (toggler) toggler.classList.add('open');
+                setTimeout(() => { backdrop.classList.add('mnp-open'); }, 10);
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMnp() {
+                isOpen = false; panel.classList.remove('mnp-open'); backdrop.classList.remove('mnp-open');
+                if (toggler) toggler.classList.remove('open');
+                document.body.style.overflow = '';
+                setTimeout(() => { backdrop.style.display = 'none'; }, 350);
+            }
+            if (toggler) toggler.addEventListener('click', () => { if (isOpen) closeMnp(); else openMnp(); });
+            if (backdrop) backdrop.addEventListener('click', closeMnp);
+            document.querySelectorAll('.mnp-link').forEach(link => link.addEventListener('click', closeMnp));
+
+            // Close menu if resizing back to desktop
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 991 && isOpen) {
+                    closeMnp();
+                }
+            });
+        })();
+    </script>
+
+
+
+
+
+    
+    <!-- ===== SLIDE-OVER QUOTE PANEL ===== -->
+    <div id="slideQuoteOverlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999998; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;"></div>
+    
+    <div id="slideQuotePanel" style="
+        position: fixed; top: 0; right: 0; bottom: 0; width: 100vw; height: 100dvh;
+        background: #ffffff; z-index: 999999;
+        transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+    ">
+        <!-- Left Side: Branding & Image Card (Hidden on Mobile) -->
+        <div class="q-slide-left-container">
+            <div class="q-slide-left">
+                <div class="q-slide-bg-img" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2560&auto=format&fit=crop');"></div>
+                <div class="q-slide-overlay"></div>
+                
+                <div class="q-slide-content-top" style="position: relative; z-index: 3;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="favicon_white-removebg-preview.png" alt="OurFirstCode Logo" style="width: 32px; height: 32px;">
+                        <span style="color: #fff; font-size: 1.2rem; font-weight: 700; font-family: 'Outfit', sans-serif;">OurFirstCode</span>
+                    </div>
+                </div>
+
+                <div class="q-slide-content" style="position: relative; z-index: 3; max-width: 480px; margin-top: auto; margin-bottom: auto;">
+                    <h2 style="font-size: 3.5rem; font-weight: 400; color: #fff; margin: 0 0 30px; line-height: 1.1; font-family: 'Playfair Display', serif;">Digital & AI that <br><i style="font-style: italic;">scales with you</i></h2>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px;">
+                        <div style="display: flex; align-items: center; gap: 12px; color: #e2e8f0; font-size: 1.1rem; font-weight: 500;">
+                            <i class="fas fa-magic" style="color: #f97316;"></i> Custom Software & Apps.
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; color: #e2e8f0; font-size: 1.1rem; font-weight: 500;">
+                            <i class="fas fa-calendar-check" style="color: #f97316;"></i> Delivered in weeks, not months.
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; color: #e2e8f0; font-size: 1.1rem; font-weight: 500;">
+                            <i class="fas fa-robot" style="color: #f97316;"></i> Driving Scalable Growth Through Intelligent Automation
+                        </div>
+                    </div>
+
+                    <!-- Testimonial/Trust Card -->
+                    <div style="background: rgba(255,255,255,0.95); padding: 24px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        <p style="color: #334155; font-size: 0.95rem; line-height: 1.5; font-weight: 500; margin: 0 0 16px;">
+                            <i class="fas fa-quote-left" style="color: #f97316; margin-right: 8px;"></i>
+                            Partnerships like this are critical to delivering <strong>better outcomes on a global scale.</strong>
+                        </p>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <img src="favicon.ico" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #0f172a; padding: 4px;">
+                            <div>
+                                <div style="color: #0f172a; font-weight: 700; font-size: 0.9rem;">Gundebommu Lakkshmi Vinayack</div>
+                                <div style="color: #64748b; font-size: 0.8rem;">COO, OurFirstCode</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="q-slide-right q-scroll-area">
+            <button onclick="closeQuotePanel()" class="q-panel-close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div style="max-width: 480px; width: 100%; margin: 0 auto; padding-top: clamp(30px, 8vw, 80px);">
+                <div style="margin-bottom: 36px;">
+                    <div id="qStepIndicator" style="display: inline-block; font-size: 0.75rem; font-weight: 700; color: #f97316; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; background: #fff7ed; padding: 6px 14px; border-radius: 20px; font-family: 'Plus Jakarta Sans', sans-serif;">Step 1 of 2</div>
+                    <h2 style="margin: 0; font-size: clamp(1.8rem, 5vw, 2.2rem); font-weight: 600; color: #0f172a; font-family: 'Playfair Display', serif; letter-spacing: -0.5px;">Request a quote</h2>
+                    <p style="color: #64748b; margin: 8px 0 0; font-size: 1rem;">Get started by connecting with our team</p>
+                </div>
+                
+                <form id="quoteForm" onsubmit="submitQuoteForm(event)">
+                    
+                    <!-- STEP 1 -->
+                    <div id="qStep1">
+                        <div class="q-row-grid">
+                            <div class="q-input-group">
+                                <label>First Name <span style="color:#ef4444">*</span></label>
+                                <input type="text" id="qName" required placeholder="John">
+                            </div>
+                            <div class="q-input-group">
+                                <label>Last Name</label>
+                                <input type="text" id="qLastName" placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <div class="q-row-grid">
+                            <div class="q-input-group">
+                                <label>Email <span style="color:#ef4444">*</span></label>
+                                <input type="email" id="qEmail" required placeholder="john@company.com">
+                            </div>
+                            <div class="q-input-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="qPhone" required placeholder="+91 00000 00000">
+                            </div>
+                        </div>
+
+                        <div class="q-input-group">
+                            <label>Organization or Company Name</label>
+                            <input type="text" id="qCompany" placeholder="Your Company Ltd">
+                        </div>
+
+                        <button type="button" class="q-submit-btn-new" onclick="nextQuoteStep()">
+                            Next Step <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                        </button>
+                    </div>
+
+                    <!-- STEP 2 -->
+                    <div id="qStep2" style="display: none;">
+                        <button type="button" onclick="prevQuoteStep()" style="background:none; border:none; color:#64748b; font-size:0.95rem; font-weight:500; font-family: 'Plus Jakarta Sans', sans-serif; cursor:pointer; margin-bottom:20px; padding:0; display:flex; align-items:center; gap:6px; transition: color 0.2s ease;">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+
+                        <div class="q-input-group">
+                            <label>Service Needed <span style="color:#ef4444">*</span></label>
+                            <select id="qService" required onchange="toggleCustomService(this)">
+                                <option value="">Select a service...</option>
+                                <option value="Software, Web & App">Software, Web & App</option>
+                                <option value="Internship & Training">Internship & Training</option>
+                                <option value="Service & Maintenance">Service & Maintenance</option>
+                                <option value="AI & Automation">AI & Automation</option>
+                                <option value="Intelligent Automation for Scalable Growth">Intelligent Automation for Scalable Growth</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <input type="text" id="qServiceOther" placeholder="Please specify..." style="display: none; margin-top: 12px;">
+                        </div>
+
+                        <div class="q-input-group">
+                            <label>Expected Duration</label>
+                            <div class="q-chip-group">
+                                <button type="button" class="q-prof-chip" onclick="selectProfDuration(this, 'Urgent')">Urgent</button>
+                                <button type="button" class="q-prof-chip" onclick="selectProfDuration(this, '1 Month')">1M</button>
+                                <button type="button" class="q-prof-chip" onclick="selectProfDuration(this, '2-3 Months')">2-3M</button>
+                                <button type="button" class="q-prof-chip" onclick="selectProfDuration(this, 'Flexible')">Flexible</button>
+                            </div>
+                            <input type="hidden" id="qDuration" value="">
+                        </div>
+
+                        <div class="q-input-group">
+                            <label>Project Requirements</label>
+                            <textarea id="qMessage" required rows="2" placeholder="Briefly describe your goals..."></textarea>
+                        </div>
+
+                        <div class="q-input-group" style="margin-bottom: 24px;">
+                            <label>Estimated Budget</label>
+                            <div class="q-chip-group">
+                                <button type="button" class="q-prof-chip" onclick="selectProfBudget(this, 'Flexible')">Custom</button>
+                                <button type="button" class="q-prof-chip" onclick="selectProfBudget(this, '< ₹25k')">< 25k</button>
+                                <button type="button" class="q-prof-chip" onclick="selectProfBudget(this, '₹25k - ₹50k')">25-50k</button>
+                                <button type="button" class="q-prof-chip" onclick="selectProfBudget(this, '₹50k - ₹1L')">50k-1L</button>
+                                <button type="button" class="q-prof-chip" onclick="selectProfBudget(this, '₹1L+')">1L+</button>
+                            </div>
+                            <input type="hidden" id="qBudget" value="">
+                        </div>
+
+                        <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 30px;">
+                            <input type="checkbox" id="qAgree" required style="margin-top: 4px; accent-color: #f97316; width: 16px; height: 16px;">
+                            <label for="qAgree" style="color: #475569; font-size: 0.85rem; line-height: 1.5; font-family: 'Plus Jakarta Sans', sans-serif;">
+                                By completing this form, I agree to receive communications from OurFirstCode. I can unsubscribe at any time. For more information, please review our <a href="privacy.html" style="color: #64748b; text-decoration: underline;">Privacy Policy</a>.
+                            </label>
+                        </div>
+
+                        <button type="submit" id="quoteSubmitBtn" class="q-submit-btn-new">
+                            Submit Request
+                        </button>
+                    </div>
+
+                    <div id="quoteSuccess" style="display:none; margin-top:20px; text-align:center; padding:16px; background:#f0fdf4; border:1px solid #bcf0da; border-radius:12px; color:#166534; font-size:0.95rem; font-weight: 600;">
+                        Thank you! Your request has been received.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .q-slide-left-container {
+            flex: 1; padding: 24px; display: flex; flex-direction: column; background: #ffffff;
+        }
+        
+        .q-slide-left {
+            flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px;
+            border-radius: 24px;
+        }
+        .q-slide-bg-img {
+            position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 1;
+        }
+        .q-slide-overlay {
+            position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(15,23,42,0.8) 100%); z-index: 2;
+        }
+        
+        .q-slide-right {
+            width: 50%; background: #ffffff; padding: 0 40px 40px; position: relative; overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column; height: 100%; max-height: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior: none;
+        }
+
+        .q-panel-close-btn {
+            position: absolute; top: 20px; right: 20px;
+            background: transparent; border: none; color: #64748b;
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; cursor: pointer; transition: all 0.2s ease; z-index: 10;
+        }
+        .q-panel-close-btn:hover {
+            color: #0f172a; transform: scale(1.1);
+        }
+        
+        .q-row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .q-input-group { margin-bottom: 20px; }
+        .q-input-group label { display: block; color: #475569; font-size: 0.85rem; margin-bottom: 8px; font-weight: 500; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .q-input-group input, .q-input-group select, .q-input-group textarea {
+            width: 100%; padding: 12px 16px; border-radius: 8px;
+            background: #ffffff; border: 1px solid #e2e8f0;
+            color: #0f172a; font-size: 0.95rem; outline: none; transition: all 0.2s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box;
+        }
+        .q-input-group textarea { resize: vertical; min-height: 80px; }
+        .q-input-group input:focus, .q-input-group select:focus, .q-input-group textarea:focus {
+            border-color: #0f172a; box-shadow: 0 0 0 1px #0f172a;
+        }
+        
+        .q-chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .q-prof-chip {
+            padding: 8px 14px; border-radius: 20px; border: 1px solid #e2e8f0; background: #ffffff;
+            color: #475569; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .q-prof-chip:hover { border-color: #94a3b8; }
+        .q-prof-chip.selected {
+            background: #f97316 !important; border-color: #f97316 !important; color: #ffffff !important;
+        }
+        
+        .q-submit-btn-new {
+            width: 100%; padding: 16px; border: none; border-radius: 30px;
+            background: #000000; color: #fff; font-size: 1rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif; margin-top: 10px;
+        }
+        .q-submit-btn-new:hover { background: #1e293b; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        .q-scroll-area::-webkit-scrollbar { width: 6px; }
+        .q-scroll-area::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        @media screen and (max-width: 1000px) {
+            .q-slide-left-container { display: none; }
+            .q-slide-right { width: 100vw; padding: 20px; }
+        }
+        @media screen and (max-width: 500px) {
+            .q-row-grid { grid-template-columns: 1fr; gap: 0; }
+            .q-input-group { margin-bottom: 16px; }
+        }
+    </style>
+
+    <script>
+        function openQuotePanel() {
+            document.getElementById('slideQuoteOverlay').style.pointerEvents = 'auto';
+            document.getElementById('slideQuoteOverlay').style.opacity = '1';
+            document.getElementById('slideQuotePanel').style.transform = 'translateX(0)';
+            document.body.style.overflow = 'hidden';
+            // Reset to step 1
+            document.getElementById('qStep1').style.display = 'block';
+            document.getElementById('qStep2').style.display = 'none';
+            document.getElementById('qStepIndicator').innerText = 'Step 1 of 2';
+        }
+
+        function closeQuotePanel() {
+            document.getElementById('slideQuoteOverlay').style.opacity = '0';
+            document.getElementById('slideQuoteOverlay').style.pointerEvents = 'none';
+            document.getElementById('slideQuotePanel').style.transform = 'translateX(100%)';
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                const form = document.getElementById('quoteForm');
+                if(form) form.reset();
+                const success = document.getElementById('quoteSuccess');
+                if(success) success.style.display = 'none';
+                const btn = document.getElementById('quoteSubmitBtn');
+                if(btn) { btn.style.display = 'block'; btn.disabled = false; btn.textContent = 'Submit Request'; }
+                const otherInput = document.getElementById('qServiceOther');
+                if(otherInput) { otherInput.style.display = 'none'; otherInput.required = false; }
+                document.querySelectorAll('.q-prof-chip').forEach(el => el.classList.remove('selected'));
+                document.getElementById('qStep1').style.display = 'block';
+                document.getElementById('qStep2').style.display = 'none';
+                document.getElementById('qStepIndicator').innerText = 'Step 1 of 2';
+            }, 400);
+        }
+        
+        function nextQuoteStep() {
+            // Validate all fields in Step 1 before proceeding
+            const step1Inputs = document.getElementById('qStep1').querySelectorAll('input, select, textarea');
+            for (let i = 0; i < step1Inputs.length; i++) {
+                if (!step1Inputs[i].checkValidity()) {
+                    step1Inputs[i].reportValidity();
+                    return;
+                }
+            }
+            
+            // Proceed to next step
+            document.getElementById('qStep1').style.display = 'none';
+            document.getElementById('qStep2').style.display = 'block';
+            const indicator = document.getElementById('qStepIndicator');
+            if (indicator) indicator.innerText = 'Step 2 of 2';
+        }
+
+        function toggleCustomService(selectEl) {
+            const otherInput = document.getElementById('qServiceOther');
+            if (selectEl.value === 'Other') {
+                otherInput.style.display = 'block';
+                otherInput.required = true;
+            } else {
+                otherInput.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+            }
+        }
+
+        function prevQuoteStep() {
+            document.getElementById('qStep2').style.display = 'none';
+            document.getElementById('qStep1').style.display = 'block';
+            document.getElementById('qStepIndicator').innerText = 'Step 1 of 2';
+        }
+
+        document.getElementById('slideQuoteOverlay').addEventListener('click', closeQuotePanel);
+
+        function selectProfBudget(el, val) {
+            el.parentElement.querySelectorAll('.q-prof-chip').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('qBudget').value = val;
+        }
+
+        function selectProfDuration(el, val) {
+            el.parentElement.querySelectorAll('.q-prof-chip').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('qDuration').value = val;
+        }
+
+        function submitQuoteForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('quoteSubmitBtn');
+            const success = document.getElementById('quoteSuccess');
+            let service = document.getElementById('qService').value;
+
+            if (!service) {
+                alert('Please select a service.');
+                return;
+            }
+            if (service === 'Other') {
+                const customService = document.getElementById('qServiceOther').value.trim();
+                if (!customService) {
+                    alert('Please specify the custom service needed.');
+                    return;
+                }
+                service = 'Other: ' + customService;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            const name = document.getElementById('qName').value;
+            const lastName = document.getElementById('qLastName') ? document.getElementById('qLastName').value : '';
+            const fullName = lastName ? `${name} ${lastName}` : name;
+
+            const data = {
+                name: fullName,
+                email: document.getElementById('qEmail').value,
+                company: document.getElementById('qCompany').value || 'Individual',
+                phone: document.getElementById('qPhone').value,
+                service: service,
+                duration: document.getElementById('qDuration').value || 'Not specified',
+                budget: document.getElementById('qBudget').value || 'Not specified',
+                message: document.getElementById('qMessage').value,
+                source: 'Slide-Over Panel'
+            };
+
+            const templateParams = {
+                from_name: data.name,
+                reply_to: data.email,
+                email: data.email,
+                phone: data.phone,
+                company: data.company,
+                service: data.service,
+                budget: data.budget,
+                duration: data.duration,
+                message: `QUICK QUOTE REQUEST
+===================
+Name: ${data.name}
+Email: ${data.email}
+Phone: ${data.phone}
+Company: ${data.company}
+Service Needed: ${data.service}
+Expected Duration: ${data.duration}
+Estimated Budget: ${data.budget}
+Requirements: ${data.message}
+===================`
+            };
+
+            if (typeof emailjs === 'undefined') {
+                console.error("EmailJS not loaded");
+                alert("Submission system is currently unavailable. Please try again later.");
+                btn.disabled = false;
+                btn.textContent = 'Submit Request';
+                return;
+            }
+
+            emailjs.send("service_2euy4w8", "template_ln9c4fh", templateParams)
+            .then(() => {
+                btn.style.display = 'none';
+                success.style.display = 'block';
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('A network error occurred. Please try again later.');
+                btn.disabled = false;
+                btn.textContent = 'Submit Request';
+            });        }
+    </script>
+
+
+</body>
+
+</html>
+

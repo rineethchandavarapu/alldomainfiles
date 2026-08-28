@@ -1,0 +1,922 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | OurFirstCode</title>
+    <link rel="icon" href="favicon_white-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="stylesheet" href="dropdown.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Shared Footer Compatibility Fix */
+        @media (max-width: 1024px) {
+            body, html {
+                height: auto !important;
+                min-height: 100vh !important;
+                overflow-y: visible !important;
+                overflow-x: hidden !important;
+                background-color: white !important;
+            }
+            .dashboard-container {
+                display: block !important;
+                height: auto !important;
+                min-height: 100vh !important;
+                overflow: visible !important;
+                background-color: white !important;
+            }
+            .dashboard-content {
+                padding-bottom: 20px !important;
+                height: auto !important;
+                min-height: 100vh !important;
+                overflow: visible !important;
+                display: block !important;
+                background-color: white !important;
+            }
+            .dashboard-footer {
+                display: block !important;
+                visibility: visible !important;
+                background: white !important;
+                border-top: 1px solid #e2e8f0 !important;
+                padding: 40px 20px 100px !important;
+                position: relative !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+
+            <a href="https://ourfirstcode.com/" class="logo">
+                <img src="favicon_white-removebg-preview.png" alt="Logo" class="logo-img">
+                <div class="logo-text-container">
+                    <span class="logo-title" style="color: var(--text-main);">OurFirstCode</span>
+                    <span class="logo-subtitle" style="color: #6b7280;">Innovate. Achieve.</span>
+                </div>
+            </a>
+            <div class="search-bar">
+                <i class="ri-search-line"></i>
+                <input type="text" placeholder="Search..." onkeyup="handleSearch(this.value)">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <nav class="dashboard-nav">
+
+                <a href="index.html">Home</a>
+                <a href="internship.html">Internships</a>
+                <a href="contact.html">Contact us</a>
+                <a href="dashboard.html">Dashboard</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="dropdown-trigger">More <i class="ri-arrow-down-s-line"></i></a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#" onclick="switchTab(event, 'refer-earn')">
+                            <i class="ri-gift-line"></i>
+                            <div class="dropdown-item-content">
+                                <span class="dropdown-item-title">Refer and Earn</span>
+                                <span class="dropdown-item-desc">Get rewarded for inviting friends</span>
+                            </div>
+                        </a>
+
+                        <a href="#" onclick="switchTab(event, 'internship-kit')">
+                            <i class="ri-tools-line"></i>
+                            <div class="dropdown-item-content">
+                                <span class="dropdown-item-title">Internship Kit</span>
+                                <span class="dropdown-item-desc">Free tools for your success</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="switchTab(event, 'my-certificates')">
+                            <i class="ri-medal-line"></i>
+                            <div class="dropdown-item-content">
+                                <span class="dropdown-item-title">My Certificates</span>
+                                <span class="dropdown-item-desc">View and download your earned credentials</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-profile-header">
+                <div class="avatar-circle-sm" id="nav-avatar-initials">RC</div>
+                <span class="user-name" id="nav-user-name">Loading... <i class="ri-arrow-down-s-line"></i></span>
+
+                <!-- Dropdown Menu -->
+                <div class="profile-dropdown">
+                    <div class="dropdown-header">
+                        <span class="dropdown-name" id="dropdown-user-name">Loading...</span>
+                    </div>
+                    <ul class="dropdown-list">
+                        <li><a href="#" onclick="switchTab(event, 'dashboard')"><i class="ri-dashboard-line"></i>
+                                Dashboard</a></li>
+                        <li><a href="#" onclick="switchTab(event, 'profile')"><i class="ri-settings-4-line"></i>
+                                Account Settings</a></li>
+                        <li><a href="#" onclick="handleLogout()"><i class="ri-logout-box-r-line"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Dynamic Menu (Inside Navbar Pattern) -->
+        <!-- Mobile Drawer Menu (Contains Account/Support) -->
+        <div class="dashboard-mobile-nav">
+            <div class="mobile-menu-user-info">
+                <div class="avatar-circle-sm" id="mobile-avatar-initials" style="background-color: #4361ee; box-shadow: 0 0 0 1px rgba(0,0,0,0.05); font-weight: 600; flex-shrink: 0;">--</div>
+                <div class="user-details-mobile">
+                    <span class="user-name" id="mobile-user-name" style="color: #2b3674; font-weight: 600; font-size: 1.05rem;">Loading...</span>
+                </div>
+            </div>
+            
+            <nav class="mobile-nav-links">
+                <div class="nav-section-label">Quick Navigation</div>
+                <a href="index.html"><i class="ri-home-4-line"></i> Home</a>
+                <a href="internship.html"><i class="ri-briefcase-line"></i> Internship</a>
+                <a href="dashboard.html"><i class="ri-dashboard-line"></i> My Dashboard</a>
+                <a href="index.html#contact"><i class="ri-mail-line"></i> Contact Us</a>
+
+                <div class="nav-section-label" style="margin-top: 15px;">Account & More</div>
+                <a href="#" onclick="switchTab(event, 'profile'); toggleDashboardMobileMenu()"><i class="ri-settings-line"></i> Account Settings</a>
+                <a href="#" onclick="switchTab(event, 'internship-kit'); toggleDashboardMobileMenu()"><i class="ri-tools-line"></i> Internship Kit</a>
+                <a href="#" onclick="switchTab(event, 'refer-earn'); toggleDashboardMobileMenu()"><i class="ri-gift-line"></i> Refer & Earn</a>
+                <a href="#" onclick="switchTab(event, 'support'); toggleDashboardMobileMenu()"><i class="ri-customer-service-2-line"></i> Support</a>
+                <a href="#" onclick="handleLogout()"><i class="ri-logout-box-line"></i> Logout</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'dashboard')">
+                    <i class="ri-dashboard-3-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'courses')">
+                    <i class="ri-book-open-line"></i>
+                    <span>Enrolled Courses</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'reviews')">
+                    <i class="ri-star-line"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'quiz')">
+                    <i class="ri-question-answer-line"></i>
+                    <span>My Quiz Attempts</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'wishlist')">
+                    <i class="ri-bookmark-line"></i>
+                    <span>Wishlist</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'orders')">
+                    <i class="ri-shopping-cart-line"></i>
+                    <span>Order History</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'qa')">
+                    <i class="ri-question-line"></i>
+                    <span>Q/A</span>
+                </a>
+
+                <div
+                    style="margin: 15px 24px 10px; padding-top: 15px; border-top: 1px solid #f1f5f9; font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">
+                    More Features</div>
+
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'refer-earn')">
+                    <i class="ri-gift-line"></i>
+                    <span>Refer and Earn</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'internship-kit')">
+                    <i class="ri-tools-line"></i>
+                    <span>Internship Kit</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'my-certificates')">
+                    <i class="ri-medal-line"></i>
+                    <span>My Certificates</span>
+                </a>
+
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'notifications')">
+                    <i class="ri-notification-3-line"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="sidebar-item" onclick="switchTab(event, 'support')">
+                    <i class="ri-customer-service-2-line"></i>
+                    <span>Help & Support</span>
+                </a>
+            </nav>
+        </aside>
+
+
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section">
+                <div class="welcome-section">
+                    <div class="avatar-circle-lg">RC</div>
+                    <div class="welcome-text">
+                        <span class="greeting">Hello,</span>
+                        <h2 id="welcome-user-name">Loading...</h2>
+                    </div>
+                </div>
+
+                <h3 class="section-title-dash">Dashboard</h3>
+
+                <div class="stats-grid">
+                    <!-- Enrolled Courses -->
+                    <div class="stat-card">
+                        <div class="stat-icon-bg" style="background-color: #e0f2fe; color: #0284c7;">
+                            <i class="ri-book-open-fill"></i>
+                        </div>
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Enrolled Courses</div>
+                    </div>
+
+                    <!-- Active Courses -->
+                    <div class="stat-card">
+                        <div class="stat-icon-bg" style="background-color: #f0f9ff; color: #0369a1;">
+                            <i class="ri-graduation-cap-fill"></i>
+                        </div>
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Active Courses</div>
+                    </div>
+
+                    <!-- Completed Courses -->
+                    <div class="stat-card">
+                        <div class="stat-icon-bg" style="background-color: #eff6ff; color: #2563eb;">
+                            <i class="ri-trophy-fill"></i>
+                        </div>
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Completed Courses</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid-row" style="margin-top: 40px;">
+                    <div id="in-progress-section">
+                        <h3 class="section-title-dash" style="margin-bottom: 20px;">In Progress Courses</h3>
+                        <div id="in-progress-container">
+                            <div class="course-progress-card">
+                                <div class="course-img-placeholder">
+                                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+                                        alt="Course"
+                                        style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px 0 0 8px;">
+                                </div>
+                                <div class="course-info">
+                                    <h4>Available Internships Bundle</h4>
+                                    <div class="stars" style="color: #facc15; font-size: 0.9rem;">
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-half-fill"></i>
+                                        <span style="color: var(--text-muted); margin-left: 6px;">4.76</span>
+                                    </div>
+                                    <div style="margin-top: 15px;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b; margin-bottom: 4px;">
+                                            <span>Progress: 35%</span>
+                                            <span>7/20 Lessons</span>
+                                        </div>
+                                        <div
+                                            style="height: 6px; background: #e2e8f0; border-radius: 10px; overflow: hidden;">
+                                            <div style="width: 35%; height: 100%; background: #3b82f6;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="section-title-dash" style="margin-bottom: 20px;">Daily Learning Goal</h3>
+                        <div style="background: #1e293b; border-radius: 16px; padding: 20px; color: white;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <span style="font-size: 0.85rem; opacity: 0.8;">2/3 Hours Completed</span>
+                                <span
+                                    style="background: #3b82f6; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;">66%</span>
+                            </div>
+                            <div
+                                style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 12px;">
+                                <div
+                                    style="width: 66%; height: 100%; background: #3b82f6; box-shadow: 0 0 10px #3b82f6;">
+                                </div>
+                            </div>
+                            <p style="font-size: 0.8rem; opacity: 0.7; font-style: italic;">"Small steps lead to great
+                                success. You're almost there!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrolled Courses Section -->
+            <div id="courses" class="content-section" style="display: none;">
+                <h3 class="section-title-dash">Enrolled Courses</h3>
+                <div class="courses-container">
+                    <div style="text-align: center; padding: 40px; color: #94a3b8;">
+                         <i class="ri-loader-4-line ri-spin" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>
+                         Syncing your enrollments...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder Sections for Other Tabs -->
+            <div id="profile" class="content-section" style="display: none;">
+                <h2 class="section-title-dash">Account Settings</h2>
+
+                <!-- Settings Navigation -->
+                <div class="settings-tabs">
+                    <a href="#" class="active" onclick="switchSettingsTab(event, 'settings-profile')">Profile</a>
+                    <a href="#" onclick="switchSettingsTab(event, 'settings-password')">Password</a>
+                    <a href="#" onclick="switchSettingsTab(event, 'settings-social')">Social Profile</a>
+                </div>
+
+                <!-- Settings Content -->
+                <div class="settings-content-wrapper">
+
+                    <!-- 1. Profile Tab Content -->
+                    <div id="settings-profile" class="settings-sub-section">
+                        <!-- Banner & Avatar Area -->
+                        <div class="settings-header-media">
+                            <div class="settings-banner">
+                                <!-- Using a CSS gradient pattern to match the purple look -->
+                                <button class="media-btn cover-btn">
+                                    <i class="ri-camera-fill"></i> Upload Cover Photo
+                                </button>
+                                <button class="delete-cover-btn"><i class="ri-delete-bin-line"></i></button>
+                            </div>
+                            <div class="settings-avatar-area">
+                                <div class="settings-avatar-circle">
+                                    <i class="ri-user-fill"></i>
+                                    <div class="avatar-overlay">
+                                        <i class="ri-camera-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="media-hints">
+                                <span><i class="ri-information-line"></i> Profile Photo Size: <strong>200x200</strong>
+                                    pixels</span>
+                                <span>Cover Photo Size: <strong>700x430</strong> pixels</span>
+                            </div>
+                        </div>
+
+                        <!-- Profile Form -->
+                        <form class="settings-form" onsubmit="event.preventDefault(); alert('Profile updated!');">
+                            <div class="form-grid-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" class="form-input" value="Rineeth">
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" class="form-input" value="Chandavarpu">
+                                </div>
+                            </div>
+
+                            <div class="form-grid-row">
+                                <div class="form-group">
+                                    <label>User Name</label>
+                                    <input type="text" class="form-input bg-muted" value="klennyrineethgmailcom"
+                                        readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" class="form-input" placeholder="Phone Number">
+                                </div>
+                            </div>
+
+                            <div class="form-grid-row">
+                                <div class="form-group">
+                                    <label>Skill/Occupation</label>
+                                    <input type="text" class="form-input" value="UX Designer">
+                                </div>
+                                <div class="form-group">
+                                    <label>Timezone</label>
+                                    <div class="select-wrapper">
+                                        <select class="form-input">
+                                            <option>Asia/Calcutta</option>
+                                            <option>America/New_York</option>
+                                            <option>Europe/London</option>
+                                        </select>
+                                        <i class="ri-arrow-down-s-line select-arrow"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <div class="rich-text-container">
+                                    <div class="rte-toolbar">
+                                        <button type="button"><i class="ri-bold"></i></button>
+                                        <button type="button"><i class="ri-italic"></i></button>
+                                        <button type="button"><i class="ri-underline"></i></button>
+                                        <button type="button"><i class="ri-double-quotes-l"></i></button>
+                                        <button type="button"><i class="ri-list-unordered"></i></button>
+                                        <button type="button"><i class="ri-list-ordered"></i></button>
+                                        <button type="button"><i class="ri-align-left"></i></button>
+                                        <button type="button"><i class="ri-arrow-go-back-line"></i></button>
+                                        <button type="button"><i class="ri-link"></i></button>
+                                    </div>
+                                    <textarea class="rte-editor"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="max-width: 400px; margin-top: 24px;">
+                                <label>Display name publicly as</label>
+                                <div class="select-wrapper">
+                                    <select class="form-input">
+                                        <option>Rineeth Chandavarpu</option>
+                                        <option>Rineeth</option>
+                                        <option>Anonymous</option>
+                                    </select>
+                                    <i class="ri-arrow-down-s-line select-arrow"></i>
+                                </div>
+                                <p class="form-hint">The display name is shown in all public fields, such as the author
+                                    name, instructor name, student name, and name that will be printed on the
+                                    certificate.
+                                </p>
+                            </div>
+
+                            <button type="submit" class="btn-update-profile">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- 2. Password Tab Content -->
+                    <div id="settings-password" class="settings-sub-section" style="display: none;">
+                        <form class="settings-form"
+                            onsubmit="event.preventDefault(); alert('Password reset link sent!');">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" class="form-input" placeholder="Current Password"
+                                    style="background: white;">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" class="form-input" placeholder="Type Password"
+                                    style="background: white;">
+                            </div>
+                            <div class="form-group">
+                                <label>Re-type New Password</label>
+                                <input type="password" class="form-input" placeholder="Type Password"
+                                    style="background: white;">
+                            </div>
+                            <button type="submit" class="btn-update-profile" style="margin-top: 16px;">Reset
+                                Password</button>
+                        </form>
+                    </div>
+
+                    <!-- 3. Social Profile Tab Content -->
+                    <div id="settings-social" class="settings-sub-section" style="display: none;">
+                        <h3 style="margin-bottom: 30px; font-size: 1.1rem; color: var(--text-main); font-weight: 500;">
+                            Social Profile Link</h3>
+
+                        <form class="settings-form"
+                            onsubmit="event.preventDefault(); alert('Social profiles updated!');">
+
+                            <div class="social-input-row">
+                                <label class="social-label"><i class="ri-facebook-fill"></i> Facebook</label>
+                                <input type="text" class="form-input" placeholder="https://facebook.com/username"
+                                    style="background: white;">
+                            </div>
+
+                            <div class="social-input-row">
+                                <label class="social-label"><i class="ri-twitter-x-line"></i> X</label>
+                                <input type="text" class="form-input" placeholder="https://x.com/username"
+                                    style="background: white;">
+                            </div>
+
+                            <div class="social-input-row">
+                                <label class="social-label"><i class="ri-linkedin-fill"></i> Linkedin</label>
+                                <input type="text" class="form-input" placeholder="https://linkedin.com/username"
+                                    style="background: white;">
+                            </div>
+
+                            <div class="social-input-row">
+                                <label class="social-label"><i class="ri-global-line"></i> Website</label>
+                                <input type="text" class="form-input" placeholder="https://example.com/"
+                                    style="background: white;">
+                            </div>
+
+                            <div class="social-input-row">
+                                <label class="social-label"><i class="ri-github-fill"></i> Github</label>
+                                <input type="text" class="form-input" placeholder="https://github.com/username"
+                                    style="background: white;">
+                            </div>
+
+                            <button type="submit" class="btn-update-profile" style="margin-top: 16px;">Update
+                                Profile</button>
+                        </form>
+                    </div> <!-- End Social Profile -->
+                </div> <!-- End Settings Content Wrapper -->
+            </div> <!-- End Consolidated Profile/Settings Section -->
+            <div id="courses" class="content-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Enrolled Courses</h2>
+                <div class="course-progress-card">
+                    <div class="course-img-placeholder"
+                        style="background: #e2e8f0; display:flex; align-items:center; justify-content:center;">
+                        <i class="ri-book-open-line" style="font-size: 2rem; color: #94a3b8;"></i>
+                    </div>
+                    <div class="course-info">
+                        <h4>Available Internships Bundle</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Status: In Progress</p>
+                    </div>
+                </div>
+            </div>
+            <div id="reviews" class="content-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">My Reviews</h2>
+                <p>No reviews yet.</p>
+            </div>
+            <div id="quiz" class="content-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Quiz Attempts</h2>
+                <p>You haven't taken any quizzes yet.</p>
+            </div>
+            <div id="wishlist" class="content-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">My Wishlist</h2>
+                <p>Your wishlist is empty.</p>
+            </div>
+            <div id="orders" class="content-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Order History</h2>
+                <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <p><strong>Order #12345</strong> - Internships Bundle</p>
+                    <p style="color: green; font-size: 0.9rem;">Completed</p>
+                </div>
+            </div>
+            <div id="qa" class="content-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Question & Answer</h2>
+                <p>Ask a question to your instructors here.</p>
+            </div>
+            <div id="notifications" class="content-section" style="display: none;">
+                <h2 class="section-title-dash" style="margin-bottom: 24px;">Notifications</h2>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div
+                        style="background: #f0f9ff; border: 1px solid #bae6fd; padding: 16px; border-radius: 12px; display: flex; gap: 16px; align-items: flex-start;">
+                        <div
+                            style="width: 40px; height: 40px; background: #3b82f6; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="ri-megaphone-line"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 0.95rem; font-weight: 600; color: #0369a1; margin-bottom: 4px;">
+                                Welcome to OurFirstCode Dashboard!</h4>
+                            <p style="font-size: 0.85rem; color: #075985;">Explore your internship materials, track your
+                                progress, and join our community of learners.</p>
+                            <span style="font-size: 0.75rem; color: #0ea5e9; display: block; margin-top: 8px;">2 hours
+                                ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="support" class="content-section" style="display: none;">
+                <h2 class="section-title-dash" style="margin-bottom: 24px;">Help & Support</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div style="background: white; border: 1px solid #e2e8f0; padding: 24px; border-radius: 16px;">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Frequently Asked Questions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <details style="padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer;">
+                                <summary style="font-weight: 600; font-size: 0.9rem; color: #1e293b;">How do I access my
+                                    course materials?</summary>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;">Navigate to the
+                                    'Enrolled Courses' tab on your sidebar to see all your active internships and
+                                    materials.</p>
+                            </details>
+                            <details style="padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer;">
+                                <summary style="font-weight: 600; font-size: 0.9rem; color: #1e293b;">How can I download
+                                    my certificate?</summary>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;">Certificates are
+                                    automatically generated upon 100% completion of course videos and assignments.</p>
+                            </details>
+                        </div>
+                    </div>
+                    <div
+                        style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 24px; border-radius: 16px; text-align: center;">
+                        <i class="ri-customer-service-2-line"
+                            style="font-size: 3rem; color: #3b82f6; margin-bottom: 16px; display: block;"></i>
+                        <h3 style="margin-bottom: 8px;">Still need help?</h3>
+                        <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;">Our support team is available
+                            mon-fri (9am - 6pm IST).</p>
+                        <a href="mailto:support@ourfirstcode.com"
+                            style="background: #3b82f6; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">Contact
+                            Support</a>
+                    </div>
+                </div>
+            </div>
+
+<!-- Settings content removed (merged into Profile) --> <!-- End Settings Section -->
+
+
+            <!-- 10. Refer and Earn Section -->
+            <div id="refer-earn" class="content-section" style="display: none;">
+                <button class="btn-back" onclick="switchTab(event, 'dashboard')"
+                    style="margin-bottom: 20px; background: none; border: 1px solid #e2e8f0; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; color: #64748b;">
+                    <i class="ri-arrow-left-line"></i> Back to Dashboard
+                </button>
+
+                <div class="welcome-section" style="margin-bottom: 30px;">
+                    <div class="stat-icon-bg"
+                        style="background-color: #fef3c7; color: #d97706; width: 60px; height: 60px; font-size: 2rem;">
+                        <i class="ri-gift-fill"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h2>Refer and Earn Program</h2>
+                        <p>Share the gift of learning and get rewarded for every friend you bring to OurFirstCode.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="referral-content-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+                    <div class="referral-main">
+                        <div
+                            style="background: white; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+                            <h3 style="margin-bottom: 20px;">How it Works?</h3>
+                            <div class="step-list" style="display: flex; flex-direction: column; gap: 20px;">
+                                <div style="display: flex; gap: 20px;">
+                                    <div
+                                        style="width: 32px; height: 32px; background: #3b82f6; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700;">
+                                        1</div>
+                                    <div>
+                                        <h4 style="margin-bottom: 4px;">Invite your friends</h4>
+                                        <p style="color: #64748b; font-size: 0.95rem;">Send your unique referral
+                                            link to classmates, colleagues, or anyone looking to build their career.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 20px;">
+                                    <div
+                                        style="width: 32px; height: 32px; background: #3b82f6; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700;">
+                                        2</div>
+                                    <div>
+                                        <h4 style="margin-bottom: 4px;">They Enroll</h4>
+                                        <p style="color: #64748b; font-size: 0.95rem;">When they sign up and enroll
+                                            in any professional internship program using your link.</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 20px;">
+                                    <div
+                                        style="width: 32px; height: 32px; background: #10b981; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700;">
+                                        3</div>
+                                    <div>
+                                        <h4 style="margin-bottom: 4px;">Get Rewarded</h4>
+                                        <p style="color: #64748b; font-size: 0.95rem;">Receive <span
+                                                style="font-weight: 700; color: #10b981;">₹500.00</span> directly
+                                            into your dashboard wallet for every successful enrollment.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: #f8fafc; padding: 30px; border-radius: 16px; border: 1px dashed #cbd5e1;">
+                            <h3 style="margin-bottom: 10px;">Your Unique Referral Link</h3>
+                            <p style="color: #64748b; margin-bottom: 20px;">Copy this link and start sharing via
+                                WhatsApp, LinkedIn, or Email.</p>
+                            <div style="display: flex; gap: 12px;">
+                                <code
+                                    style="flex: 1; background: white; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; color: #1e293b; font-size: 1rem; font-family: monospace;">/invite/RC12345</code>
+                                <button onclick="alert('Referral link copied to clipboard!')"
+                                    style="background: #3b82f6; color: white; border: none; padding: 0 24px; border-radius: 12px; font-weight: 600; cursor: pointer;">Copy
+                                    Link</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="referral-sidebar">
+                        <div
+                            style="background: white; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 24px;">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Earnings Summary</h3>
+                            <div class="earnings-details">
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+                                    <span style="color: #64748b;">Total Referrals:</span>
+                                    <span style="font-weight: 700;">0</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+                                    <span style="color: #64748b;">Pending Rewards:</span>
+                                    <span style="font-weight: 700;">₹0.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                                    <span style="color: #64748b;">Total Earned:</span>
+                                    <span style="font-weight: 700; color: #10b981; font-size: 1.1rem;">₹0.00</span>
+                                </div>
+                                <button disabled
+                                    style="width: 100%; padding: 12px; border-radius: 10px; background: #f1f5f9; color: #94a3b8; border: none; font-weight: 600;">Withdraw
+                                    Funds</button>
+                                <p style="font-size: 11px; color: #94a3b8; text-align: center; margin-top: 10px;">
+                                    Minimum withdrawal: ₹1,000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Refer and Earn Section -->
+
+            <!-- 12. Internship Kit Section -->
+            <div id="internship-kit" class="content-section" style="display: none;">
+                <button class="btn-back" onclick="switchTab(event, 'dashboard')"
+                    style="margin-bottom: 20px; background: none; border: 1px solid #e2e8f0; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; color: #64748b;">
+                    <i class="ri-arrow-left-line"></i> Back to Dashboard
+                </button>
+
+                <div class="welcome-section">
+                    <div class="stat-icon-bg"
+                        style="background-color: #dcfce7; color: #16a34a; width: 60px; height: 60px; font-size: 2rem;">
+                        <i class="ri-tools-fill"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h2>Success Kit for Interns</h2>
+                        <p>We've curated these tools and guides to help you land your dream job after the
+                            internship.</p>
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top: 40px; padding: 60px; text-align: center; background: white; border-radius: 20px; border: 1px dashed #cbd5e1;">
+                    <i class="ri-time-line"
+                        style="font-size: 4rem; color: #3b82f6; margin-bottom: 20px; display: block;"></i>
+                    <h3 style="font-size: 1.5rem; color: #1e293b; margin-bottom: 12px;">Internship Kits Coming Soon!
+                    </h3>
+                    <p style="color: #64748b; font-size: 1rem; max-width: 400px; margin: 0 auto;">We are currently
+                        curating the best resources for your success. Stay tuned for resumes, guides, and tech
+                        cheatsheets!</p>
+                </div>
+            </div>
+
+            <!-- 13. My Certificates Section -->
+            <div id="my-certificates" class="content-section" style="display: none;">
+                <button class="btn-back" onclick="switchTab(event, 'dashboard')"
+                    style="margin-bottom: 20px; background: none; border: 1px solid #e2e8f0; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; color: #64748b;">
+                    <i class="ri-arrow-left-line"></i> Back to Dashboard
+                </button>
+
+                <div class="welcome-section">
+                    <div class="stat-icon-bg"
+                        style="background-color: #f3e8ff; color: #9333ea; width: 60px; height: 60px; font-size: 2rem;">
+                        <i class="ri-medal-fill"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h2>My Certificates</h2>
+                        <p>View, verify, and download your earned credentials.</p>
+                    </div>
+                </div>
+
+                <div id="my-certificates-container" style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px;">
+                    <div style="text-align: center; grid-column: 1/-1; padding: 40px; color: #94a3b8;">
+                         <i class="ri-loader-4-line ri-spin" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>
+                         Loading certificates...
+                    </div>
+                </div>
+            </div>
+
+            </div>
+
+        </main>
+    </div> <!-- Close dashboard-container properly to break out of the flex/grid layout -->
+
+    <!-- CLEAN GLOBAL FOOTER ZONE - FULL WIDTH -->
+    <div class="footer-wrapper" style="background: white; border-top: 1px solid #e2e8f0; width: 100%;">
+        <footer class="dashboard-footer" style="background: white; color: #334155; padding: 40px 20px; position: relative; z-index: 10; max-width: 1200px; margin: 0 auto;">
+            
+            <!-- A course by (Integrated into Footer) -->
+            <div style="margin-bottom: 40px; display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 15px 20px; border-radius: 12px; border: 1px solid #e2e8f0; width: fit-content;">
+                <h4 style="color: #64748b; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin: 0;">A course by</h4>
+                <div style="width: 1px; height: 24px; background: #cbd5e1; margin: 0 10px;"></div>
+                <img src="favicon_white-removebg-preview.png" style="width: 32px; height: 32px; background: #0f172a; padding: 4px; border-radius: 8px;">
+                <p style="font-weight: 700; color: #1e293b; margin: 0;">OurFirstCode Technologies</p>
+            </div>
+
+            <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+                <div class="footer-col">
+                    <h4 style="color: #91b1cb; margin-bottom: 20px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">About</h4>
+                    <p style="color: #475569; line-height: 1.6; font-size: 0.95rem;">Empowering students worldwide with professional internship programs and comprehensive skill development courses.</p>
+                </div>
+                <div class="footer-col" style="padding-left: 20px;">
+                    <h4 style="color: #91b1cb; margin-bottom: 20px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="index.html" style="color: #475569; text-decoration: none; font-size: 0.95rem;">All Courses</a></li>
+                        <li style="margin-bottom: 10px;"><a href="internship.html" style="color: #475569; text-decoration: none; font-size: 0.95rem;">Internships</a></li>
+                        <li style="margin-bottom: 10px;"><a href="about.html" style="color: #475569; text-decoration: none; font-size: 0.95rem;">About Us</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: #475569; text-decoration: none; font-size: 0.95rem;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" style="padding-left: 20px;">
+                    <h4 style="color: #91b1cb; margin-bottom: 20px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Student Support</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #475569; text-decoration: none; font-size: 0.95rem;">Help Center</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #475569; text-decoration: none; font-size: 0.95rem;">FAQ</a></li>
+                        <li style="margin-bottom: 10px;"><a href="terms.html" style="color: #475569; text-decoration: none; font-size: 0.95rem;">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container" style="margin: 40px auto 0; border-top: 1px solid #f1f5f9; padding-top: 25px; text-align: center;">
+                <p style="color: #94a3b8; margin: 0; font-size: 0.85rem;">© Copyright <strong>OurFirstCode Technologies</strong> 2025-2026. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav class="dashboard-bottom-nav">
+        <a href="#" class="bottom-nav-item" onclick="switchTab(event, 'dashboard')">
+            <i class="ri-dashboard-3-line"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="switchTab(event, 'courses')">
+            <i class="ri-book-open-line"></i>
+            <span>Enrolled Courses</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="switchTab(event, 'reviews')">
+            <i class="ri-star-line"></i>
+            <span>Reviews</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="switchTab(event, 'quiz')">
+            <i class="ri-question-answer-line"></i>
+            <span>My Quiz Attempts</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="switchTab(event, 'wishlist')">
+            <i class="ri-bookmark-line"></i>
+            <span>Wishlist</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="switchTab(event, 'orders')">
+            <i class="ri-shopping-cart-line"></i>
+            <span>Order History</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="switchTab(event, 'qa')">
+            <i class="ri-question-line"></i>
+            <span>Q/A</span>
+        </a>
+    </nav>
+
+    <script src="script.js?v=3.2"></script>
+
+    <script>
+        // Load logged-in user's name dynamically
+        document.addEventListener('DOMContentLoaded', function () {
+            const userName = localStorage.getItem('user_name') || sessionStorage.getItem('user_name') || '';
+            const userEmail = localStorage.getItem('user_email') || sessionStorage.getItem('user_email') || '';
+
+            if (userName) {
+                // Get initials from name
+                const parts = userName.trim().split(' ');
+                const initials = parts.length >= 2
+                    ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+                    : userName.substring(0, 2).toUpperCase();
+
+                // Update all name elements
+                const navName = document.getElementById('nav-user-name');
+                if (navName) navName.innerHTML = userName + ' <i class="ri-arrow-down-s-line"></i>';
+
+                const dropdownName = document.getElementById('dropdown-user-name');
+                if (dropdownName) dropdownName.textContent = userName;
+
+                const mobileName = document.getElementById('mobile-user-name');
+                if (mobileName) mobileName.textContent = userName;
+
+                const welcomeName = document.getElementById('welcome-user-name');
+                if (welcomeName) welcomeName.textContent = userName;
+
+                // Update initials
+                const navInitials = document.getElementById('nav-avatar-initials');
+                if (navInitials) navInitials.textContent = initials;
+
+                const mobileInitials = document.getElementById('mobile-avatar-initials');
+                if (mobileInitials) mobileInitials.textContent = initials;
+            }
+        });
+    </script>
+    <script>
+        function generateCertPreview(btn) {
+            const span = btn.querySelector('span');
+            const icon = btn.querySelector('i');
+            const placeholder = document.getElementById('cert-placeholder');
+            const preview = document.getElementById('cert-page-preview');
+
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            span.innerText = 'Generating...';
+            icon.className = 'ri-loader-4-line ri-spin';
+
+            setTimeout(() => {
+                placeholder.style.display = 'none';
+                preview.style.display = 'inline-block';
+                btn.style.display = 'none';
+            }, 1500);
+        }
+
+    </script>
+</body>
+
+</html>
+
+

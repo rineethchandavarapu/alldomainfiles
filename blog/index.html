@@ -1,0 +1,998 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | OurFirstCode</title>
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20260309&cache=bust">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon_white-removebg-preview.png">
+    <link rel="apple-touch-icon" href="favicon_white-removebg-preview.png">
+    <link rel="shortcut icon" type="image/png" href="favicon_white-removebg-preview.png">
+    <link rel="canonical" href="https://ourfirstcode.com/blog/index.html">
+
+    <!-- BLOG STORIES SCHEMA (JSON-LD) - ENHANCED FOR RICH SEARCH RESULTS -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://ourfirstcode.com/#organization",
+          "name": "OurFirstCode",
+          "url": "https://ourfirstcode.com/",
+          "logo": "https://ourfirstcode.com/favicon_white-removebg-preview.png"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://ourfirstcode.com/#website",
+          "url": "https://ourfirstcode.com/",
+          "name": "OurFirstCode",
+          "publisher": {"@id": "https://ourfirstcode.com/#organization"}
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Learning & Growing at Google Office, Bangalore",
+          "image": "/blog/google_office_visit.png",
+          "author": {
+            "@type": "Organization",
+            "name": "OurFirstCode",
+            "url": "https://ourfirstcode.com/"
+          },
+          "publisher": {
+            "@id": "https://ourfirstcode.com/#organization"
+          },
+          "datePublished": "2024-12-28",
+          "description": "Our team visited the Google Office in Bangalore for an exclusive AI Master Class, exploring advanced AI integrations and scalable architectures."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Empowering Rural Innovations - Rural Tech Summit 2025",
+          "image": "/blog/rural_tech_summit.png",
+          "author": {
+            "@type": "Organization",
+            "name": "OurFirstCode",
+            "url": "https://ourfirstcode.com/"
+          },
+          "publisher": {
+            "@id": "https://ourfirstcode.com/#organization"
+          },
+          "datePublished": "2025-01-15",
+          "description": "OurFirstCode participated in the 1st Rural Tech Summit by SPARC Foundation, sharing insights on building sustainable tech for grassroots economies."
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+    <!-- OFC PURE ARROW REFRESH EXPERIMENT -->
+    <div id="ofc-preloader" class="ofc-preloader">
+        <div class="ofc-loader-logo">
+            <img src="favicon_white-removebg-preview.png" alt="OFC" class="ofc-loader-img">
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-pure-black fixed-top">
+        <div class="container">
+            <!-- Logo on the left -->
+            <a class="navbar-brand" href="https://ourfirstcode.com/">
+                <div class="brand-container">
+                    <img src="favicon_white-removebg-preview.png" alt="OFC" class="navbar-main-logo"
+                        style="width: 50px !important; height: auto !important; margin-right: 15px; display: block !important;">
+                    <div class="brand-text-container">
+                        <div class="brand-name">OurFirstCode</div>
+                        <div class="brand-subtitle">Innovate. Achieve.</div>
+                    </div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" id="mobileNavToggler" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#about">About</a>
+                    </li>
+                    <li class="nav-item split-dropdown">
+                        <div class="split-link-group">
+                            <a class="nav-link-main" href="/#services">Services</a>
+                            <button class="arrow-toggle" onclick="toggleSplitDropdown(this)">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="custom-dropdown-popover">
+                            <div class="mobile-back-btn" onclick="closeAllDropdowns()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </div>
+                            <div class="popover-grid" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+                                <!-- Column 1: Services We Offer -->
+                                <div class="megamenu-column">
+                                    <h3 class="megamenu-heading">OUR OFFERS</h3>
+
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-laptop-code"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>1. Software, Web &amp; App</h4>
+                                            <p><strong>Custom Solutions:</strong> Tailored web and mobile apps for your business.<br>
+                                                <strong>Product Development:</strong> End-to-end scalable software services.
+                                            </p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-graduation-cap"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>2. Internship &amp; Training</h4>
+                                            <p><strong>Hands-on Internships:</strong> Learn real-world project skills.<br>
+                                                <strong>Technical Training:</strong> Build modern applications from scratch.
+                                            </p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-tools"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>3. Service &amp; Maintenance</h4>
+                                            <p><strong>Ongoing Support:</strong> Reliable maintenance to keep systems running.<br>
+                                                <strong>System Upgrades:</strong> Regular updates for optimal performance.
+                                            </p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#services" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-robot"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>4. AI &amp; Automation</h4>
+                                            <p><strong>Smart Workflows:</strong> Streamline operations with automation.<br>
+                                                <strong>AI Integration:</strong> Enhance products with cutting-edge AI.
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <!-- Column 2: Plans -->
+                                <div class="megamenu-column">
+                                    <h3 class="megamenu-heading">PLANS</h3>
+
+                                    <a href="/#pricing" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-server"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Primary</h4>
+                                            <p>Perfect for small portfolios and informational websites. Shared Hosting,
+                                                Standard Domain, up to 2 pages.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="/#pricing" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-globe"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Pro</h4>
+                                            <p>Complete setup for growing startups and personal brands. Dedicated
+                                                Hosting, Premium Domain, up to 5 pages.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="/#pricing" class="megamenu-item active-item">
+                                        <div class="megamenu-icon"
+                                            style="background:rgba(74, 144, 226, 0.2); color:#4a90e2;"><i
+                                                class="fas fa-briefcase"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Professional <span class="badge"
+                                                    style="background: rgba(107, 55, 252, 0.2); color: #b7a9ff; font-size: 10px; padding: 3px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">MOST
+                                                    POPULAR</span></h4>
+                                            <p>Everything required for a professional launch. Dedicated Server, Premium
+                                                Domain, up to 10 pages, 24/7 Support.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="/#pricing" class="megamenu-item">
+                                        <div class="megamenu-icon"><i class="fas fa-crown"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Premium <span class="badge"
+                                                    style="background: rgba(16, 131, 85, 0.2); color: #4ade9f; font-size: 10px; padding: 3px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">ELITE</span>
+                                            </h4>
+                                            <p>Enterprise solutions with advanced AI and custom-built infrastructure.
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#portfolio">Our Works</a>
+                    </li>
+                    <li class="nav-item split-dropdown">
+                        <div class="split-link-group">
+                            <a class="nav-link-main" href="javascript:void(0)">Explore</a>
+                            <button class="arrow-toggle" onclick="toggleSplitDropdown(this)">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="custom-dropdown-popover">
+                            <div class="mobile-back-btn" onclick="closeAllDropdowns()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </div>
+                            <div style="display: flex; gap: 40px; width: 100%;">
+                                <!-- Left: Nav items -->
+                                <div style="display: flex; flex-direction: column; flex: 1; min-width: 260px;">
+
+                                    <a href="index.html" class="megamenu-item"
+                                        onclick="closeAllDropdowns(); window.location.href='index.html'; return false;"
+                                        style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-pencil-alt"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Blog</h4>
+                                            <p>Our latest news and updates</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="../story.html" class="megamenu-item"
+                                        onclick="closeAllDropdowns(); window.location.href='/story.html'; return false;"
+                                        style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-heart"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Our Story</h4>
+                                            <p>How we got here and where we're going</p>
+                                        </div>
+                                    </a>
+
+                                </div>
+
+                                <!-- Right: Featured card -->
+                                <div
+                                    style="width: 300px; flex-shrink: 0; background: #111111; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; padding: 20px;">
+                                    <div
+                                        style="border-radius: 12px; overflow: hidden; margin-bottom: 16px; height: 160px;">
+                                        <img src="../client-stories-thumb.png" alt="Client Success Stories"
+                                            style="width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                    <a href="../about.html" style="text-decoration: none;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                            <strong style="font-size: 15px; color: #ffffff; font-weight: 700;">Client
+                                                Stories</strong>
+                                            <i class="fas fa-arrow-up-right-from-square"
+                                                style="font-size: 12px; color: #ffffff; margin-top: 3px;"></i>
+                                        </div>
+                                        <p style="font-size: 13px; color: #b0b0b0; margin: 6px 0 0; line-height: 1.4;">
+                                            Our client's successes are our favorite stories</p>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://careers.ourfirstcode.com/">Careers</a>
+                    </li>
+                    <li class="nav-item split-dropdown">
+                        <div class="split-link-group">
+                            <a class="nav-link-main" href="https://ourfirstcode.com/support.html">Support</a>
+                            <button class="arrow-toggle" onclick="toggleSplitDropdown(this)">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="custom-dropdown-popover">
+                            <div class="mobile-back-btn" onclick="closeAllDropdowns()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </div>
+                            <div style="display: flex; gap: 40px; width: 100%;">
+                                <!-- Left: Support Items -->
+                                <div style="display: flex; flex-direction: column; flex: 1; min-width: 260px;">
+                                    <a href="../index.html#faq" class="megamenu-item"
+                                        onclick="closeAllDropdowns(); window.location.href='/#faq'; return false;"
+                                        style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-book-open"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Knowledge Base</h4>
+                                            <p>Browse our FAQ for quick answers</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="../index.html#contact" class="megamenu-item"
+                                        onclick="closeAllDropdowns(); window.location.href='/#contact'; return false;"
+                                        style="cursor:pointer;">
+                                        <div class="megamenu-icon"><i class="fas fa-envelope"></i></div>
+                                        <div class="megamenu-text">
+                                            <h4>Contact</h4>
+                                            <p>Get in touch with our team</p>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <!-- Right: Featured card -->
+                                <div
+                                    style="width: 300px; flex-shrink: 0; background: #111111; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; padding: 20px;">
+                                    <div
+                                        style="border-radius: 12px; overflow: hidden; margin-bottom: 16px; height: 160px;">
+                                        <img src="../new-support-thumb.png" alt="Expert Support"
+                                            style="width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                    <a href="../support.html" style="text-decoration: none;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                            <strong style="font-size: 15px; color: #ffffff; font-weight: 700;">Expert
+                                                Help Center</strong>
+                                            <i class="fas fa-arrow-up-right-from-square"
+                                                style="font-size: 12px; color: #ffffff; margin-top: 3px;"></i>
+                                        </div>
+                                        <p style="font-size: 13px; color: #b0b0b0; margin: 6px 0 0; line-height: 1.4;">
+                                            Get 24/7 dedicated assistance for all your technical needs</p>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="blog" class="featured-story-section"
+        style="background: #000000; padding: 25px 0 60px; color: #fff; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="story-image-wrapper animate-on-scroll zoom-in"
+                        style="position: relative; perspective: 1000px; padding: 10px;">
+                        <div class="story-image-card" style="
+                            position: relative;
+                            border-radius: 24px;
+                            overflow: hidden;
+                            box-shadow: 0 40px 80px rgba(74, 144, 226, 0.25);
+                            animation: floatImage 5s ease-in-out infinite;
+                            transform-style: preserve-3d;
+                            border: 1px solid rgba(74, 144, 226, 0.2);
+                        ">
+                            <img src="google_office_visit.png" alt="Google Office Bangalore Visit" style="
+                                width: 100%;
+                                display: block;
+                                transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+                                filter: brightness(1.1);
+                            " class="hover-zoom">
+                            <div style="
+                                position: absolute;
+                                bottom: 0;
+                                left: 0;
+                                right: 0;
+                                padding: 35px 30px;
+                                background: linear-gradient(transparent, rgba(0,0,0,0.95));
+                                color: #fff;
+                            ">
+                                <span
+                                    style="background: rgba(74, 144, 226, 0.9); padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Recent
+                                    Highlight</span>
+                                <h3
+                                    style="margin-top: 15px; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px;">
+                                    AI Master Class at Google</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <div class="story-text-content">
+                        <h2 class="animate-on-scroll fade-up"
+                            style="font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 25px; line-height: 1.1; letter-spacing: -1px;">
+                            AI <span style="color: #4a90e2; position: relative; display: inline-block;">Master Class
+                                <svg style="position: absolute; bottom: -8px; left: 0; width: 100%; height: 8px;"
+                                    viewBox="0 0 100 10" preserveAspectRatio="none">
+                                    <path d="M0,5 Q25,0 50,5 T100,5" stroke="#4a90e2" stroke-width="2" fill="none" />
+                                </svg>
+                            </span> at Google
+                        </h2>
+                        <p class="animate-on-scroll fade-up delay-1"
+                            style="font-size: 1.15rem; color: #bbbbbb; line-height: 1.8; margin-bottom: 30px; font-weight: 400;">
+                            Our team recently attended an exclusive <strong>AI Master Class</strong> at the
+                            <strong>Google Office in
+                                Bangalore</strong>. It was a day dedicated to mastering next-gen AI implementation and
+                            refining our technical vision at the heart of innovation.
+                        </p>
+
+                        <div class="story-features" style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="animate-on-scroll fade-up delay-1 glow-on-hover"
+                                style="display: flex; align-items: flex-start; gap: 15px; background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease;"
+                                onmouseover="this.style.background='rgba(74, 144, 226, 0.05)'; this.style.borderColor='rgba(74, 144, 226, 0.2)'"
+                                onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(255,255,255,0.05)'">
+                                <div
+                                    style="background: linear-gradient(135deg, #4a90e2, #2979ff); padding: 12px; border-radius: 12px; color: #fff; box-shadow: 0 8px 15px rgba(41, 121, 255, 0.3);">
+                                    <i class="fas fa-brain fa-fw"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h5 style="margin: 0; font-weight: 700; font-size: 1.1rem; color: #fff;">Strategic
+                                        Tech Workouts</h5>
+                                    <p style="margin: 8px 0 0; color: #999; font-size: 0.95rem; line-height: 1.5;">Deep
+                                        dived into scalable architectures and modern cloud-native solutions to enhance
+                                        our development speed.</p>
+                                </div>
+                            </div>
+
+                            <div class="animate-on-scroll fade-up delay-2 glow-on-hover"
+                                style="display: flex; align-items: flex-start; gap: 15px; background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease;"
+                                onmouseover="this.style.background='rgba(74, 144, 226, 0.05)'; this.style.borderColor='rgba(74, 144, 226, 0.2)'"
+                                onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(255,255,255,0.05)'">
+                                <div
+                                    style="background: linear-gradient(135deg, #4a90e2, #2979ff); padding: 12px; border-radius: 12px; color: #fff; box-shadow: 0 8px 15px rgba(41, 121, 255, 0.3);">
+                                    <i class="fas fa-microchip fa-fw"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h5 style="margin: 0; font-weight: 700; font-size: 1.1rem; color: #fff;">AI
+                                        Integration
+                                        Strategies</h5>
+                                    <p style="margin: 8px 0 0; color: #999; font-size: 0.95rem; line-height: 1.5;">
+                                        Learned advanced methodologies for integrating generative AI and machine
+                                        learning
+                                        into real-world digital products.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Story: Rural Tech Summit 2025 (SPARC Foundation) -->
+    <section id="rural-tech" class="featured-story-section"
+        style="background: #050505; padding: 60px 0 100px; color: #fff; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <div class="row align-items-center flex-row-reverse">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="story-image-wrapper animate-on-scroll zoom-in"
+                        style="position: relative; perspective: 1000px; padding: 10px;">
+                        <div class="story-image-card" style="
+                            position: relative;
+                            border-radius: 24px;
+                            overflow: hidden;
+                            box-shadow: 0 40px 80px rgba(74, 144, 226, 0.2);
+                            animation: floatImage 6s ease-in-out infinite reverse;
+                            transform-style: preserve-3d;
+                            border: 1px solid rgba(74, 144, 226, 0.15);
+                        ">
+                            <img src="rural_tech_summit.png" alt="Rural Tech Summit 2025" style="
+                                width: 100%;
+                                display: block;
+                                transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+                                filter: brightness(1.05);
+                            " class="hover-zoom">
+                            <div style="
+                                position: absolute;
+                                bottom: 0;
+                                left: 0;
+                                right: 0;
+                                padding: 35px 30px;
+                                background: linear-gradient(transparent, rgba(0,0,0,0.95));
+                                color: #fff;
+                            ">
+                                <span
+                                    style="background: rgba(30, 215, 96, 0.8); padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Milestone
+                                    Event</span>
+                                <h3
+                                    style="margin-top: 15px; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px;">
+                                    Rural Tech Summit, 2025</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 pe-lg-5">
+                    <div class="story-text-content">
+                        <h2 class="animate-on-scroll fade-up"
+                            style="font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 25px; line-height: 1.1; letter-spacing: -1px;">
+                            Empowering <span style="color: #4a90e2; position: relative; display: inline-block;">Rural
+                                Innovations
+                                <svg style="position: absolute; bottom: -8px; left: 0; width: 100%; height: 8px;"
+                                    viewBox="0 0 100 10" preserveAspectRatio="none">
+                                    <path d="M0,5 Q25,10 50,5 T100,5" stroke="#4a90e2" stroke-width="2" fill="none" />
+                                </svg>
+                            </span>
+                        </h2>
+                        <p class="animate-on-scroll fade-up delay-1"
+                            style="font-size: 1.15rem; color: #bbbbbb; line-height: 1.8; margin-bottom: 30px; font-weight: 400;">
+                            In <strong>January 2025</strong>, OurFirstCode had the distinct honor of participating in
+                            the 1st ever <strong>Rural Tech Summit</strong>, hosted by the <strong>SPARC
+                                Foundation</strong>. It was a groundbreaking forum for bridging the gap between advanced
+                            technology and rural development.
+                        </p>
+
+                        <div class="story-features" style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="animate-on-scroll fade-up delay-1 glow-on-hover"
+                                style="display: flex; align-items: flex-start; gap: 15px; background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease;"
+                                onmouseover="this.style.background='rgba(74, 144, 226, 0.05)'; this.style.borderColor='rgba(74, 144, 226, 0.2)'"
+                                onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(255,255,255,0.05)'">
+                                <div
+                                    style="background: linear-gradient(135deg, #1ed760, #1db954); padding: 12px; border-radius: 12px; color: #fff; box-shadow: 0 8px 15px rgba(30, 215, 96, 0.3);">
+                                    <i class="fas fa-users fa-fw"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h5 style="margin: 0; font-weight: 700; font-size: 1.1rem; color: #fff;">Community
+                                        Interaction</h5>
+                                    <p style="margin: 8px 0 0; color: #999; font-size: 0.95rem; line-height: 1.5;">
+                                        Engaged with visionary leaders and local innovators, sharing insights on how
+                                        technology can transform grassroot economies.</p>
+                                </div>
+                            </div>
+
+                            <div class="animate-on-scroll fade-up delay-2 glow-on-hover"
+                                style="display: flex; align-items: flex-start; gap: 15px; background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease;"
+                                onmouseover="this.style.background='rgba(74, 144, 226, 0.05)'; this.style.borderColor='rgba(74, 144, 226, 0.2)'"
+                                onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(255,255,255,0.05)'">
+                                <div
+                                    style="background: linear-gradient(135deg, #4a90e2, #2979ff); padding: 12px; border-radius: 12px; color: #fff; box-shadow: 0 8px 15px rgba(41, 121, 255, 0.3);">
+                                    <i class="fas fa-seedling fa-fw"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h5 style="margin: 0; font-weight: 700; font-size: 1.1rem; color: #fff;">Interactive
+                                        Workshops</h5>
+                                    <p style="margin: 8px 0 0; color: #999; font-size: 0.95rem; line-height: 1.5;">
+                                        Participated in discussions regarding digital literacy and implementing
+                                        sustainable tech solutions for future generations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @keyframes floatImage {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(0deg) rotateY(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotateX(3deg) rotateY(1deg);
+            }
+        }
+
+        .hover-zoom:hover {
+            transform: scale(1.08);
+        }
+    </style>
+
+    <!-- Join Our Mission Section (Enhanced CTA) -->
+    <style>
+        .final-cta-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.95)), url('light.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .final-cta-subtitle {
+            color: #4ade80;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+    </style>
+    <section class="final-cta-section reveal fade-up">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center">
+                    <p class="final-cta-subtitle reveal zoom-in delay-100">- Your Next Chapter -</p>
+                    <h2 class="premium-cta-title reveal fade-up delay-200"
+                        style="font-size: 2.8rem; font-weight: 800; margin-bottom: 25px; color: #ffffff;">Join the
+                        Mission to Build for the Next Billion Users</h2>
+                    <p class="cta-description reveal fade-up delay-300"
+                        style="color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.8; margin-bottom: 45px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                        We're searching for ambitious thinkers and persistent problem-solvers to help us
+                        redefine digital innovation. At OurFirstCode, your personal growth is our collective success.
+                    </p>
+
+                    <div class="final-cta-button mt-5 reveal zoom-in delay-400">
+                        <a href="https://careers.ourfirstcode.com" class="btn btn-primary"
+                            style="padding: 16px 40px; font-size: 1.1rem; border-radius: 50px; background-color: #4a90e2; border: none; text-decoration: none; color: white;">Explore
+                            Open Positions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="outer-web-footer" style="background:#fff; color:#333;">
+        <!-- Footer Top -->
+        <div class="footer-top-bar" style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+            <div class="container">
+                <div class="footer-top-links">
+                    <a href="https://ourfirstcode.com/terms.html" class="footer-top-link" style="color: #666;">Terms
+                        of
+                        Service</a>
+                    <a href="https://ourfirstcode.com/privacy.html" class="footer-top-link" style="color: #666;">Privacy
+                        Policy</a>
+                    <a href="https://ourfirstcode.com/support.html" class="footer-top-link"
+                        style="color: #666;">Support</a>
+                </div>
+                <div class="footer-social-section">
+                    <span class="follow-label" style="color: #666;">Follow us :</span>
+                    <div class="footer-social-icons">
+                        <a href="https://www.linkedin.com/company/ourfirstcode/" class="footer-social-icon linkedin"
+                            style="color: #666;"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/ourfirstcode/" class="footer-social-icon instagram"
+                            style="color: #666;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@ourfirstcode" class="footer-social-icon youtube"
+                            style="color: #666;"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.twitter.com/ourfirstcode/" class="footer-social-icon x-twitter"
+                            style="color: #666;"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.threads.net/@ourfirstcode" class="footer-social-icon threads"
+                            style="color: #666;"><i class="fab fa-threads"></i></a>
+                        <a href="https://www.facebook.com/ourfirstcode/" class="footer-social-icon facebook"
+                            style="color: #666;"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Main -->
+        <div class="footer-main-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <!-- Company Info -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-company-section">
+                            <div class="brand-container">
+                                <img src="favicon_white-removebg-preview.png" alt="OurFirstCode Logo"
+                                    class="navbar-main-logo" loading="eager" style="filter: brightness(0) invert(0.2);">
+                                <div class="brand-text-container">
+                                    <div class="brand-name" style="color:#333;">OurFirstCode</div>
+                                    <div class="brand-subtitle" style="color:#666;">Innovate. Achieve.</div>
+                                </div>
+                            </div>
+                            <p class="footer-company-description" style="color:#666;">
+                                OurFirstCode is Building Scalable Digital Products specializing in custom software, AI automation, service maintenance, and providing comprehensive internship training programs. We help businesses innovate and achieve their digital goals.
+                            </p>
+                            <div class="footer-contact-info" style="color:#666;">
+                                <div class="footer-contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 9177898222</span>
+                                </div>
+                                <div class="footer-contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>ourfirstcode@gmail.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <div class="footer-nav-section">
+                            <h4 class="footer-section-title" style="color:#333;">Navigation</h4>
+                            <ul class="footer-nav-list" style="list-style:none; padding:0; line-height:2;">
+                                <li><a href="https://ourfirstcode.com/">Home</a></li>
+                                <li><a href="https://ourfirstcode.com/about.html">About Us</a></li>
+                                <li><a href="/#services">Our Services</a></li>
+                                <li><a href="/#portfolio">Our Projects</a></li>
+                                <li><a href="index.html" style="color:#4a90e2; text-decoration:none;">Blog</a></li>
+                                <li><a href="https://careers.ourfirstcode.com/">Careers</a></li>
+                                <li><a href="https://internships.ourfirstcode.com/">Internships</a></li>
+                                <li><a href="/#contact">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Information -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <div class="footer-info-section">
+                            <h4 class="footer-section-title" style="color:#333;">Information</h4>
+                            <ul class="footer-info-list" style="list-style:none; padding:0; line-height:2;">
+                                <li><a href="/#services"
+                                        style="color:#666; text-decoration:none;">Our
+                                        Services</a></li>
+                                <li><a href="https://careers.ourfirstcode.com"
+                                        style="color:#666; text-decoration:none;">Career Opportunities</a></li>
+                                <li><a href="/#portfolio"
+                                        style="color:#666; text-decoration:none;">Our
+                                        Projects</a></li>
+                                <li><a href="/#about"
+                                        style="color:#666; text-decoration:none;">Our Team</a></li>
+                                </li>
+                                <li><a href="/#contact"
+                                        style="color:#666; text-decoration:none;">Get
+                                        Support</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Subscribe -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-subscribe-section">
+                            <h4 class="footer-section-title" style="color:#333;">Stay Connected</h4>
+                            <p class="subscribe-description" style="color:#666;">Subscribe to get updates about new
+                                openings and company
+                                news!</p>
+                            <form class="footer-subscribe-form" style="margin-top: 15px;">
+                                <div class="subscribe-input-container" style="display: flex;">
+                                    <input type="email" class="footer-email-input" placeholder="Email" required
+                                        style="padding: 10px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; outline: none; flex: 1;">
+                                    <button type="submit" class="footer-subscribe-btn"
+                                        style="padding: 10px 20px; border: none; background: #4a90e2; color: #fff; border-radius: 0 4px 4px 0; cursor: pointer;">Subscribe</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="footer-bottom" style="border-top: 1px solid rgba(0,0,0,0.1); padding: 25px 0; margin-top: 50px;">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        <p class="copyright-text" style="color: #666; margin-bottom: 0;">© Copyright
+                            <strong>OurFirstCode</strong> 2025-2026. All Rights Reserved
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p style="color: #888; margin-bottom: 0; font-size: 13px;">Designed by: <span
+                                style="color: #4a90e2;">OurFirstCode</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MOBILE NAV PANEL ===== -->
+    <div id="mobile-nav-backdrop"></div>
+    <div id="mobile-nav-panel">
+        <nav class="mnp-buttons">
+            <a href="/#about" class="mnp-link">About</a>
+
+            <div class="mnp-sec-label">Services</div>
+            <a href="/#services" class="mnp-link">Our Offers</a>
+            <a href="/#pricing" class="mnp-link">Plans</a>
+
+            <a href="/#portfolio" class="mnp-link">Our Works</a>
+
+            <div class="mnp-sec-label">Explore</div>
+            <a href="index.html" class="mnp-link">Blog</a>
+            <a href="../story.html" class="mnp-link">Our Story</a>
+
+            <a href="https://careers.ourfirstcode.com/" class="mnp-link">Careers</a>
+
+            <div class="mnp-sec-label">Support</div>
+            <a href="/#faq" class="mnp-link">Knowledge Base</a>
+            <a href="/#contact" class="mnp-link">Contact</a>
+        </nav>
+    </div>
+
+    <style>
+        /* ===== MOBILE NAV PANEL STYLE ===== */
+        #mobile-nav-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #mobile-nav-backdrop.mnp-open {
+            display: block;
+            opacity: 1;
+        }
+
+        #mobile-nav-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000000;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 85px 24px 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        #mobile-nav-panel.mnp-open {
+            transform: translateY(0);
+        }
+
+        /* Toggler to X Icon */
+        .navbar-toggler.open .navbar-toggler-icon {
+            background-image: none !important;
+            position: relative;
+        }
+
+        .navbar-toggler.open .navbar-toggler-icon::before,
+        .navbar-toggler.open .navbar-toggler-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transform-origin: center;
+        }
+
+        .navbar-toggler.open .navbar-toggler-icon::before {
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .navbar-toggler.open .navbar-toggler-icon::after {
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .mnp-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 10px;
+            padding-left: 4px;
+        }
+
+        .mnp-sec-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 16px 4px 16px;
+            align-self: stretch;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mnp-sec-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mnp-link {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px 16px;
+            min-width: 150px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            width: 100%;
+        }
+
+        .mnp-link:hover {
+            color: #4a90e2;
+            text-shadow: 0 0 10px rgba(74, 144, 226, 0.8);
+        }
+
+        .mnp-has-arrow i {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .mnp-link:hover i {
+            color: #4a90e2;
+            transform: translateX(3px);
+        }
+
+        /* Hide standard collapse on mobile */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                display: none !important;
+            }
+        }
+    </style>
+
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Mobile Nav Panel Script -->
+    <script>
+        (function () {
+            let toggler = document.getElementById('mobileNavToggler');
+            let panel = document.getElementById('mobile-nav-panel');
+            let backdrop = document.getElementById('mobile-nav-backdrop');
+            let isOpen = false;
+
+            function toggleMnp() {
+                if (isOpen) closeMnp();
+                else openMnp();
+            }
+
+            function openMnp() {
+                isOpen = true;
+                panel.classList.add('mnp-open');
+                backdrop.style.display = 'block';
+                if (toggler) toggler.classList.add('open');
+                setTimeout(() => { backdrop.classList.add('mnp-open'); }, 10);
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMnp() {
+                isOpen = false;
+                panel.classList.remove('mnp-open');
+                backdrop.classList.remove('mnp-open');
+                if (toggler) toggler.classList.remove('open');
+                document.body.style.overflow = '';
+                setTimeout(() => { backdrop.style.display = 'none'; }, 350);
+            }
+
+            if (toggler) toggler.addEventListener('click', toggleMnp);
+            if (backdrop) backdrop.addEventListener('click', closeMnp);
+
+            document.querySelectorAll('.mnp-link').forEach(link => {
+                link.addEventListener('click', closeMnp);
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 991 && isOpen) {
+                    closeMnp();
+                }
+            });
+        })();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Preloader toggle
+            const preloader = document.getElementById('ofc-preloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('preloader-hidden');
+                    setTimeout(() => { if (preloader.parentNode) preloader.remove(); }, 500);
+                }, 900);
+            }
+
+            // Scroll Animation Observer
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('animate-on-scroll')) {
+                            entry.target.classList.add('appear');
+                        }
+                        if (entry.target.classList.contains('reveal')) {
+                            entry.target.classList.add('active');
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animateElements = document.querySelectorAll('.animate-on-scroll, .reveal');
+            animateElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
+

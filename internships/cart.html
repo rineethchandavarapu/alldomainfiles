@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Shopping Cart | OurFirstCode</title>
+    <link rel="icon" href="favicon_white-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=20260122">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Cache busting for CSS
+        document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="https://ourfirstcode.com/" class="logo">
+                <img src="favicon_white-removebg-preview.png" alt="Logo" class="logo-img">
+                <div class="logo-text-container">
+                    <span class="logo-title">OurFirstCode</span>
+                    <span class="logo-subtitle">Innovate. Achieve.</span>
+                </div>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="internship.html">Internships</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="signin.html">Sign in</a>
+                <a href="signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-header">
+                <h1>Shopping Cart</h1>
+                <p>Review your selected internships before checkout</p>
+            </div>
+
+            <div class="cart-layout">
+                <!-- Cart Items -->
+                <!-- Cart Items -->
+                <div class="cart-items" id="cart-items-container">
+                    <!-- Dynamic content will be injected here -->
+                    <div class="empty-cart-message" style="display:none; text-align:center; padding: 2rem;">
+                        <h3>Your cart is empty</h3>
+                        <p>Browse our internships and add some to get started!</p>
+                        <a href="internship.html" class="btn btn-primary" style="margin-top: 1rem;">Browse
+                            Internships</a>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+
+                        <div class="summary-row">
+                            <span id="subtotal-label">Subtotal (3 items)</span>
+                            <span id="subtotal-value">₹297.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Discount</span>
+                            <span class="discount">-₹4,200.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Tax (5%)</span>
+                            <span id="tax-value">₹0.00</span>
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="total-value">₹297.00</span>
+                        </div>
+
+                        <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to
+                            Checkout</button>
+
+                        <div class="promo-section">
+                            <input type="text" id="promo-input" placeholder="Enter promo code" class="promo-input" style="text-transform: uppercase;">
+                            <button class="apply-promo-btn" onclick="applyPromoCode()">Apply</button>
+                        </div>
+                        <div id="promo-message" style="margin-top: 8px; font-size: 13px; display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continue Shopping -->
+            <div class="continue-shopping">
+                <a href="internship.html" class="btn btn-outline">← Continue Shopping</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About OurFirstCode Technologies</h4>
+                <p>Empowering students worldwide with professional internship programs and comprehensive skill
+                    development courses.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">All Courses</a></li>
+                    <li><a href="internship.html">Internships</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Student Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="https://ourfirstcode.com/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© Copyright OurFirstCode Technologies 2025-2026. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+
+    <script>
+        const TAX_RATE = 0.05; // 5%
+        const PROMO_CODES = {
+            'OFC500': { discount: 500, type: 'flat', label: '₹500 off' },
+        };
+
+        let promoApplied = false;
+        let promoDiscount = 0;
+
+        // Calculate and update totals
+        function updateTotals() {
+            const subtotalEl = document.getElementById('subtotal-value');
+            const taxEl = document.getElementById('tax-value');
+            const totalEl = document.getElementById('total-value');
+
+            if (!subtotalEl || !taxEl || !totalEl) return;
+
+            const subtotal = parseFloat(subtotalEl.textContent.replace('₹', '').replace(',', '')) || 0;
+            const afterPromo = Math.max(0, subtotal - promoDiscount);
+            const tax = afterPromo * TAX_RATE;
+            const total = afterPromo + tax;
+
+            taxEl.textContent = '₹' + tax.toFixed(2);
+            totalEl.textContent = '₹' + total.toFixed(2);
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTotals();
+            
+            // Disable promo if cart is empty
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart.length === 0) {
+                const promoInput = document.getElementById('promo-input');
+                const promoBtn = document.querySelector('.apply-promo-btn');
+                if (promoInput) {
+                    promoInput.disabled = true;
+                    promoInput.placeholder = 'Add items to cart first';
+                    promoInput.style.opacity = '0.5';
+                    promoInput.style.cursor = 'not-allowed';
+                }
+                if (promoBtn) {
+                    promoBtn.disabled = true;
+                    promoBtn.style.opacity = '0.5';
+                    promoBtn.style.cursor = 'not-allowed';
+                }
+            }
+        });
+
+        // Force uppercase as user types
+        const promoInput = document.getElementById('promo-input');
+        if (promoInput) {
+            promoInput.addEventListener('input', function () {
+                const pos = this.selectionStart;
+                this.value = this.value.toUpperCase();
+                this.setSelectionRange(pos, pos);
+            });
+        }
+
+        function applyPromoCode() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart.length === 0) {
+                showPromoMsg('Add items to cart before applying a promo code.', 'error');
+                return;
+            }
+
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+
+            if (!code) {
+                showPromoMsg('Please enter a promo code.', 'error');
+                return;
+            }
+
+            if (promoApplied) {
+                showPromoMsg('A promo code is already applied.', 'error');
+                return;
+            }
+
+            if (PROMO_CODES[code]) {
+                const promo = PROMO_CODES[code];
+                promoApplied = true;
+                promoDiscount = promo.discount;
+
+                // Add promo row to summary
+                const divider = document.querySelector('.summary-divider');
+                if (divider) {
+                    const promoRow = document.createElement('div');
+                    promoRow.className = 'summary-row';
+                    promoRow.id = 'promo-row';
+                    promoRow.innerHTML = `<span>Promo (<strong>${code}</strong>)</span><span class="discount">-₹${promo.discount}.00</span>`;
+                    divider.parentNode.insertBefore(promoRow, divider);
+                }
+
+                // Recalculate totals with promo + tax
+                updateTotals();
+
+                // Disable input
+                document.getElementById('promo-input').disabled = true;
+                document.querySelector('.apply-promo-btn').textContent = 'Applied ✓';
+                document.querySelector('.apply-promo-btn').disabled = true;
+                document.querySelector('.apply-promo-btn').style.background = '#28a745';
+
+                showPromoMsg('🎉 Promo code applied! You saved ' + promo.label, 'success');
+            } else {
+                showPromoMsg('Invalid promo code. Please try again.', 'error');
+            }
+        }
+
+        function showPromoMsg(text, type) {
+            const msg = document.getElementById('promo-message');
+            msg.textContent = text;
+            msg.style.display = 'block';
+            msg.style.color = type === 'success' ? '#28a745' : '#dc3545';
+            msg.style.fontWeight = '500';
+        }
+    </script>
+</body>
+
+</html>
+
+

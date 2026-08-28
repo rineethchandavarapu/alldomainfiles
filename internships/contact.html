@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Contact us | OurFirstCode</title>
+    <link rel="icon" href="favicon_white-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=20260122">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Cache busting for CSS
+        document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="https://ourfirstcode.com/" class="logo">
+                <img src="favicon_white-removebg-preview.png" alt="Logo" class="logo-img">
+                <div class="logo-text-container">
+                    <span class="logo-title">OurFirstCode</span>
+                    <span class="logo-subtitle">Innovate. Achieve.</span>
+                </div>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="internship.html">Internships</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="signin.html">Sign in</a>
+                <a href="signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <h2>Get in Touch</h2>
+                    <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Your email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your message (optional)</label>
+                            <textarea id="message" name="message" rows="6"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large contact-submit">Submit</button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info-section">
+                    <div class="contact-info-card">
+                        <h3>Email Us</h3>
+                        <p>ourfirstcode@gmail.com</p>
+
+                        <h3>Payment Related Query</h3>
+                        <p>If your query is about a payment in process, don't worry—it usually resolves on its own
+                            within 30 minutes. If you still face issues, feel free to reach out to us anytime on
+                            WhatsApp <strong>+91 9177898222</strong> Thank you for your patience!</p>
+                    </div>
+
+                    <div class="helpline-card">
+                        <div class="system-status">
+                            <span class="status-indicator">● SYSTEM ONLINE</span>
+                        </div>
+                        <h3>Student Helpline (24/7)</h3>
+                        <a href="https://wa.me/919177898222" class="whatsapp-btn">
+                            <span class="whatsapp-icon">📱</span>
+                            +91 9177898222
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About OurFirstCode Technologies</h4>
+                <p>Empowering students worldwide with professional internship programs and comprehensive skill
+                    development courses.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">All Courses</a></li>
+                    <li><a href="#">Internships</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Student Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="https://ourfirstcode.com/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© Copyright OurFirstCode Technologies 2025-2026. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
+
+

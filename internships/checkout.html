@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | OurFirstCode</title>
+    <link rel="icon" href="favicon_white-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="https://ourfirstcode.com/" class="logo">
+                <img src="favicon_white-removebg-preview.png" alt="Logo" class="logo-img">
+                <div class="logo-text-container">
+                    <span class="logo-title">OurFirstCode</span>
+                    <span class="logo-subtitle">Innovate. Achieve.</span>
+                </div>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="internship.html">Internships</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="signin.html">Sign in</a>
+                <a href="signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-layout">
+
+                <!-- Left Column: Forms -->
+                <div class="checkout-form-col">
+
+                    <!-- Contact Information -->
+                    <div class="checkout-group">
+                        <h2 class="checkout-title">Contact information</h2>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label for="checkout-name">Full Name</label>
+                            <input type="text" id="checkout-name" class="form-input" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label for="checkout-email">Email address</label>
+                            <input type="email" id="checkout-email" class="form-input" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-phone">Phone Number</label>
+                            <input type="tel" id="checkout-phone" class="form-input"
+                                placeholder="Enter your phone number">
+                        </div>
+                    </div>
+
+                    <!-- Billing Address -->
+                    <div class="checkout-group">
+                        <h2 class="checkout-title">Billing address</h2>
+                        <div class="billing-box">
+                            <div class="billing-header">
+                                <span class="billing-name">Rineeth Chandavarapu</span>
+                                <a href="#" class="edit-link">Edit</a>
+                            </div>
+                            <p class="billing-text">
+                                Railway station road infront of district jail sri Sai towers apartment, Ongole 523001,
+                                Andhra Pradesh, India
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Payment Options -->
+                    <div class="checkout-group">
+                        <h2 class="checkout-title">Payment options</h2>
+                        <div class="payment-box active" style="border: 2px solid #2563eb; background: rgba(37, 99, 235, 0.02); border-radius: 12px; padding: 20px;">
+                            <label class="payment-option" style="cursor: pointer;">
+                                <span class="payment-header" style="font-weight: 600; color: #1e293b; display: block; margin-bottom: 8px;">Pay by Razorpay</span>
+                                <p class="payment-desc" style="font-size: 0.85rem; color: #64748b;">Pay securely by UPI, Paytm, Google pay, Credit or Debit card or Internet Banking through Razorpay.</p>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Order Note -->
+                    <div class="order-note">
+                        <input type="checkbox" id="note-toggle">
+                        <label for="note-toggle">Add a note to your order</label>
+                    </div>
+
+                    <!-- Terms -->
+                    <p class="terms-text">
+                        By proceeding with your purchase you agree to our <a href="#">Terms and Conditions</a> and
+                        Privacy Policy
+                    </p>
+
+                    <!-- Actions -->
+                    <div class="checkout-actions">
+                        <a href="cart.html" class="back-link">← Return to Cart</a>
+                        <button class="place-order-btn">Place Order</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Summary -->
+                <div class="checkout-summary-col">
+                    <div class="order-summary-card">
+                        <h3 class="summary-title">Order summary</h3>
+
+                        <!-- Dynamic Items Container -->
+                        <div id="checkout-items-container">
+                            <!-- Items will be injected here -->
+                        </div>
+
+                        <!-- Coupons -->
+                        <div class="coupon-section">
+                            <div class="coupon-header">
+                                <span>Add coupons</span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </div>
+                            <div class="coupon-input-group">
+                                <input type="text" placeholder="Enter code">
+                                <button disabled>Apply</button>
+                            </div>
+                        </div>
+
+                        <!-- Totals -->
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">₹0.00</span>
+                        </div>
+
+                        <div class="summary-line total-line">
+                            <span>Total</span>
+                            <span id="checkout-total">₹99.00</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About OurFirstCode Technologies</h4>
+                <p>Empowering students worldwide with professional internship programs and comprehensive skill
+                    development courses.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">All Courses</a></li>
+                    <li><a href="internship.html">Internships</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Student Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="https://ourfirstcode.com/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© Copyright OurFirstCode Technologies 2025-2026. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+
+</html>
+
+

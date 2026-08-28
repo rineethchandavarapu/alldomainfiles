@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description"
+        content="Apply for Jobs at OurFirstCode - Submit your application for software developer positions in Bangalore, India. Upload resume and apply now!">
+    <meta name="keywords"
+        content="OurFirstCode job application, apply software developer jobs, submit resume, career application form, job application Bangalore">
+    <meta name="author" content="OurFirstCode">
+    <meta name="robots" content="index, follow">
+
+    <title>Apply for Job - OurFirstCode | Submit Your Application</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=20260226_final">
+    <link rel="icon" type="image/png" href="favicon_white-removebg.png?v=20260226_final?v=2.0">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=20260226_final">
+    <link rel="shortcut icon" type="image/png" href="favicon_white-removebg.png?v=20260226_final?v=2.0">
+
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=4.0">
+    <link rel="stylesheet" href="careers.css?v=6.0&t=20251229&mobile=fix">
+
+    <style>
+        /* Professional Application Form Styles */
+        :root {
+            --primary-color: #4a90e2;
+            --primary-hover: #357abd;
+            --secondary-color: #4ade80;
+            --text-dark: #2d3748;
+            --text-muted: #718096;
+            --bg-light: #f7fafc;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .application-form-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+        }
+
+        .application-header {
+            margin-bottom: 40px;
+        }
+
+        .application-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.025em;
+            margin-bottom: 15px;
+        }
+
+        .application-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .application-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 25px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Multi-step Progress Tracker */
+        .step-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .step-progress::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .step-item {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+        }
+
+        .step-item.completed {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .application-form-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            background: rgba(74, 144, 226, 0.1);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.925rem;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            background-color: #f8fafc;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+            background-color: var(--white);
+            outline: none;
+        }
+
+        .form-check-label {
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .form-text {
+            font-size: 0.825rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .btn-navigation {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            flex: 2;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-prev {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-next:hover,
+        .btn-submit:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+            color: var(--white);
+        }
+
+        .btn-prev:hover {
+            background: var(--border-color);
+        }
+
+        .submit-note {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        /* Success Modal Styles */
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            border-bottom: none;
+            padding: 30px 30px 10px;
+        }
+
+        .modal-body {
+            padding: 20px 40px 40px;
+        }
+
+        .modal-footer {
+            border-top: none;
+            padding: 0 40px 40px;
+            gap: 12px;
+        }
+
+        .modal-footer .btn {
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .application-form-card {
+                padding: 25px;
+                border-radius: 12px;
+            }
+
+            .application-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light careers-navbar bg-white">
+        <div class="container">
+            <!-- Logo on the left -->
+            <a class="navbar-brand" href="https://ourfirstcode.com">
+                <div class="brand-container">
+                    <img src="favicon_white-removebg.png?v=20260226_final?hostinger=true&v=8.0&t=20251226" onerror="console.log('❌ Apply page logo failed on Hostinger, trying alternatives...'); 
+                                  var alternatives = ['favicon_white-removebg.png?v=20260226_final', 'favicon white.png?v=20260226233333', 'favicon.png?v=20260226233333']; 
+                                  var currentIndex = 0; 
+                                  var tryNext = () => { 
+                                      if (currentIndex < alternatives.length) { 
+                                          this.src = alternatives[currentIndex] + '?fallback=' + Date.now(); 
+                                          currentIndex++; 
+                                      } 
+                                  }; 
+                                  tryNext();" alt="OurFirstCode Logo" class="navbar-main-logo" loading="eager"
+                        decoding="sync"
+                        style="display: block !important; visibility: visible !important; opacity: 1 !important; max-width: 80px !important; height: 50px !important; object-fit: contain !important;">
+                    <div class="brand-text-container">
+                        <div class="brand-name">OurFirstCode</div>
+                        <div class="brand-subtitle">Innovate. Achieve.</div>
+                    </div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://ourfirstcode.com#about">About us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Vacancies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://internships.ourfirstcode.com">Internship</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://ourfirstcode.com#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Application Form Section -->
+    <section class="application-form-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="application-header text-center mb-5">
+                        <h1 class="application-title">Career Application</h1>
+                        <p class="application-subtitle" id="jobTitle">Join OurFirstCode's legacy of innovation</p>
+                        <div class="application-divider"></div>
+                    </div>
+
+                    <!-- Step Indicator -->
+                    <div class="step-progress">
+                        <div class="step-item active" data-step="1">1</div>
+                        <div class="step-item" data-step="2">2</div>
+                        <div class="step-item" data-step="3">3</div>
+                    </div>
+
+                    <div class="application-form-card">
+                        <form id="applicationForm" enctype="multipart/form-data">
+
+                            <!-- PAGE 1: Personal Info -->
+                            <div class="form-step active" id="step1">
+                                <input type="hidden" id="position" name="position">
+
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-user"></i>
+                                        Personal Information
+                                    </h4>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="firstName" class="form-label">First Name *</label>
+                                            <input type="text" class="form-control" id="firstName" name="firstName"
+                                                required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="lastName" class="form-label">Last Name *</label>
+                                            <input type="text" class="form-control" id="lastName" name="lastName"
+                                                required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="email" class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="email" name="email" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="phone" class="form-label">Phone Number *</label>
+                                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="city" class="form-label">Current City *</label>
+                                        <input type="text" class="form-control" id="city" name="city" required>
+                                    </div>
+                                </div>
+
+                                <div class="btn-navigation">
+                                    <button type="button" class="btn-next" onclick="nextStep(2)">Next: Professional
+                                        History <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- PAGE 2: Professional Background & History -->
+                            <div class="form-step" id="step2">
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        Professional Profile
+                                    </h4>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="education" class="form-label">Highest Education *</label>
+                                            <select class="form-select" id="education" name="education" required>
+                                                <option value="">Select Education</option>
+                                                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                                <option value="Master's Degree">Master's Degree</option>
+                                                <option value="Diploma">Diploma</option>
+                                                <option value="PhD">PhD</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="experience" class="form-label">Total Experience *</label>
+                                            <select class="form-select" id="experience" name="experience" required>
+                                                <option value="">Select Range</option>
+                                                <option value="Fresher">Fresher (0 years)</option>
+                                                <option value="1-2 years">1-2 years</option>
+                                                <option value="2-3 years">2-3 years</option>
+                                                <option value="3+ years">3+ years</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="skills" class="form-label">Core Technical Skills *</label>
+                                        <textarea class="form-control" id="skills" name="skills" rows="2"
+                                            placeholder="e.g. React, Python, Cloud Security" required></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-shield-alt"></i>
+                                        Background & Compliance
+                                    </h4>
+
+                                    <div class="mb-4">
+                                        <label class="form-label d-block">1. Have you ever worked on defense or national
+                                            security projects? *</label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="defenseExp"
+                                                id="defenseYes" value="Yes" required>
+                                            <label class="form-check-label" for="defenseYes">Yes</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="defenseExp"
+                                                id="defenseNo" value="No" checked>
+                                            <label class="form-check-label" for="defenseNo">No</label>
+                                        </div>
+                                        <div class="mt-2" id="defenseDetails" style="display:none;">
+                                            <textarea class="form-control" name="defenseDetailsText"
+                                                placeholder="Please specify your role/involvement..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label d-block">2. Have you previously applied or worked with
+                                            OurFirstCode? *</label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="previousHistory"
+                                                id="historyYes" value="Yes" required>
+                                            <label class="form-check-label" for="historyYes">Yes</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="previousHistory"
+                                                id="historyNo" value="No" checked>
+                                            <label class="form-check-label" for="historyNo">No</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label d-block">3. Have you ever been convicted of a criminal
+                                            offense (Background Check)? *</label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="criminalHistory"
+                                                id="criminalYes" value="Yes" required>
+                                            <label class="form-check-label" for="criminalYes">Yes</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="criminalHistory"
+                                                id="criminalNo" value="No" checked>
+                                            <label class="form-check-label" for="criminalNo">No</label>
+                                        </div>
+                                        <div class="form-text text-danger mt-1">Disclaimer: False information will lead
+                                            to immediate disqualification.</div>
+                                    </div>
+                                </div>
+
+                                <div class="btn-navigation">
+                                    <button type="button" class="btn-prev" onclick="nextStep(1)">Back</button>
+                                    <button type="button" class="btn-next" onclick="nextStep(3)">Next: Final Details <i
+                                            class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- PAGE 3: Documents & Submit -->
+                            <div class="form-step" id="step3">
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-file-upload"></i>
+                                        Submit Documents
+                                    </h4>
+                                    <div class="mb-3">
+                                        <label for="resume" class="form-label">Upload Detailed Resume *</label>
+                                        <input type="file" class="form-control" id="resume" name="resume"
+                                            accept=".pdf,.doc,.docx" required>
+                                        <div class="form-text">PDF, DOC, DOCX up to 5MB.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="coverLetter" class="form-label">Why are you a good fit? (Cover
+                                            Letter)</label>
+                                        <textarea class="form-control" id="coverLetter" name="coverLetter" rows="4"
+                                            placeholder="Highlight your previous achievements..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-clock"></i>
+                                        Final Details
+                                    </h4>
+                                    <div class="mb-3">
+                                        <label for="availability" class="form-label">Availability to Join *</label>
+                                        <select class="form-select" id="availability" name="availability" required>
+                                            <option value="">Select Availability</option>
+                                            <option value="Immediately">Immediately</option>
+                                            <option value="Within 2 weeks">Within 2 weeks</option>
+                                            <option value="Within 1 month">Within 1 month</option>
+                                            <option value="Within 2 months">Within 2 months</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="additionalInfo" class="form-label">Any Additional Context?</label>
+                                        <textarea class="form-control" id="additionalInfo" name="additionalInfo"
+                                            rows="2"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="btn-navigation">
+                                    <button type="button" class="btn-prev" onclick="nextStep(2)">Back</button>
+                                    <button type="submit" class="btn-submit">Submit Application <i
+                                            class="fas fa-paper-plane"></i></button>
+                                </div>
+                                <p class="submit-note">
+                                    By submitting, you certify that all information provided is true and accurate.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Message -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="successModalLabel">
+                        <i class="fas fa-check-circle"></i> Submission Successful
+                    </h5>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="success-icon mb-3">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4>Thank You!</h4>
+                    <p>Your application has been received. Our compliance team will review your background details.</p>
+                    <p><strong>Application ID:</strong> <span id="applicationId"></span></p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="index.html" class="btn btn-primary">Return to Careers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Multi-step Form Logic
+        function nextStep(step) {
+            // Basic validation for current step
+            const currentStepEl = document.querySelector('.form-step.active');
+            const inputs = currentStepEl.querySelectorAll('input[required], select[required], textarea[required], input[type="radio"][required]');
+            let valid = true;
+
+            inputs.forEach(input => {
+                if (input.type === 'radio') {
+                    const radioGroup = document.querySelectorAll(`input[name="${input.name}"]`);
+                    if (!Array.from(radioGroup).some(radio => radio.checked)) {
+                        valid = false;
+                        // Add invalid class to the first radio in the group for visual feedback
+                        radioGroup[0].classList.add('is-invalid');
+                    } else {
+                        radioGroup[0].classList.remove('is-invalid');
+                    }
+                } else if (!input.value) {
+                    input.classList.add('is-invalid');
+                    valid = false;
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+
+            if (!valid && step > parseInt(currentStepEl.id.replace('step', ''))) {
+                alert('Please fill out all required fields.');
+                return;
+            }
+
+            // Update Steps
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            // Update Progress Tracker
+            document.querySelectorAll('.step-item').forEach(item => {
+                const itemStep = parseInt(item.getAttribute('data-step'));
+                item.classList.remove('active', 'completed');
+                if (itemStep === step) item.classList.add('active');
+                if (itemStep < step) item.classList.add('completed');
+            });
+
+            window.scrollTo(0, 0);
+        }
+
+        // Toggle Defense Details
+        document.querySelectorAll('input[name="defenseExp"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                document.getElementById('defenseDetails').style.display =
+                    (radio.value === 'Yes') ? 'block' : 'none';
+            });
+        });
+
+        // Form submission
+        document.getElementById('applicationForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const submitBtn = document.querySelector('.btn-submit');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+
+            // Generate application ID
+            const applicationId = 'OFC-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+            setTimeout(() => {
+                document.getElementById('applicationId').textContent = applicationId;
+                const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                successModal.show();
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                nextStep(1); // Reset to first step for visual consistency
+            }, 1500);
+        });
+
+        // Initialize job title from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const job = urlParams.get('job');
+        if (job) {
+            document.getElementById('jobTitle').textContent = `Applying for: ${job}`;
+            document.getElementById('position').value = job;
+        }
+    </script>
+</body>
+
+</html>
